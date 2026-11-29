@@ -12,21 +12,29 @@ studies with this work, and the research gap they leave closes the review.
 \label{sec:rw_offload}
 Early offloading studies treat the tasks of a device as independent. Each task is then placed without regard to the
 others, and the total time, energy or cost is simply the sum over the tasks. Multi-objective evolutionary algorithms
-(MOEAs) are a common tool in this setting \citep{chai2023offloading}. Applications made of dependent tasks need a scheduling
+(MOEAs) are a common tool in this setting \citep{chai2023offloading,li2026blockchain}, and deep reinforcement learning
+has been used as well \citep{han2025drl}. Applications made of dependent tasks need a scheduling
 view instead, because the makespan follows the critical path of the task graph and the data passed between two tasks
 cost time and energy whenever the tasks run on different nodes. The Heterogeneous Earliest Finish Time (HEFT) list
 scheduler \citep{topcuoglu2002heft} places tasks one by one in a priority order, and its multi-objective extension,
 multi-objective HEFT (MOHEFT) \citep{durillo2014moheft}, trades off makespan against cost for workflows in the cloud.
 \citet{pan2023multiworkflow} offload several workflows in mobile edge computing with a clustering evolutionary
 algorithm that minimises cost and energy under deadlines, and \citet{liu2026omsd} schedule DAG applications that
-arrive online at edge servers and devices with a dynamic priority list. These models treat bandwidth, CPU speed and
+arrive online at edge servers and devices with a dynamic priority list. \citet{cui2025imoma} minimise the energy and
+makespan of workflows in a cloud--edge--end framework with an improved multi-objective memetic algorithm, a
+multi-objective metaheuristic schedules deadline-constrained multi-workflows in the cloud \citep{qin2025multiworkflow},
+and adaptive control has been proposed for many-objective workflow scheduling over edge, fog and cloud
+\citep{tayo2026adare}. These models treat bandwidth, CPU speed and
 workload as known values.
 
 Uncertainty in workflow scheduling has mostly been handled by stochastic models, which describe task execution times
 by probability distributions. \citet{liu2021nosf} schedule workflows that arrive online with uncertain execution
 times on rented cloud machines to reduce the rental cost under deadlines, and \citet{wang2026rwsut} decompose a
-workflow's reliability requirement into task-level constraints that adapt as tasks finish. Fuzzy approaches describe
-uncertain quantities by membership functions instead \citep{farid2020fuzzy}. An interval model needs only bounds on
+workflow's reliability requirement into task-level constraints that adapt as tasks finish. For offloading,
+\citet{jin2026chance} formulate dependent task offloading in multi-access edge computing under uncertainty with chance
+constraints. Fuzzy approaches describe uncertain quantities by membership functions instead. \citet{chen2024fuzzy}
+model server capacity and bandwidth as triangular fuzzy numbers to reduce the cost of workflows under deadlines in
+edge--cloud environments. An interval model needs only bounds on
 each quantity and no distribution, which suits offloading, where the range of the bandwidth or of a server's spare
 capacity is easier to state than its distribution. \citet{shi2023workflowmigration} consider dependent workflows with
 interval bandwidth and computing power, but they study the migration of workflows between edge servers, not their
@@ -66,6 +74,8 @@ Study & Problem & Tasks & Uncertainty & Objectives & Method \\
 \citet{liu2021nosf} & online workflow scheduling, cloud & DAG & stochastic execution time & rental cost (deadline) & heuristic \\
 \citet{pan2023multiworkflow} & multi-workflow offloading, edge & DAG & none & cost, energy (deadline) & clustering MOEA \\
 \citet{shi2023workflowmigration} & workflow migration, edge & DAG & interval bandwidth and computing power & several (many-objective) & interval many-objective evolutionary algorithm \\
+\citet{chen2024fuzzy} & workflow scheduling, edge--cloud & DAG & fuzzy capacity and bandwidth & cost, robustness (deadline) & particle swarm optimisation \\
+\citet{cui2025imoma} & workflow scheduling, cloud--edge--end & DAG & none & energy, makespan & memetic algorithm \\
 \citet{liu2026omsd} & online multi-DAG offloading, edge & DAG & none & completion time & priority list scheduling \\
 \citet{wang2026rwsut} & workflow scheduling, cloud & DAG & stochastic execution time & reliability, cost (deadline) & heuristic \\
 \citet{gan2023imoead}, \citet{jin2023imoeadawn}, \citet{cui2024imeaied} & general interval problems & -- & interval & general & IMOEAs (decomposition, entropy dominance) \\
