@@ -1,66 +1,89 @@
-% Introduction. Numbers from paper/tables (scripts/build_paper.py) and results/stats/a3_stall.csv.
+% Introduction. Revised after the supervisor's comments (2026-11-29): application scenario and figure, no results.
 \section{Introduction}
 \label{sec:intro}
 
-Mobile and Internet-of-Things devices run applications whose computation exceeds what the device can deliver within
-its time and energy budget. Offloading parts of an application to edge servers close to the device, or further to a
-cloud data centre, shortens execution but costs transmission time, energy and money, so the placement of each part is a
-multi-objective decision. Two features of real deployments make this decision hard. First, applications rarely consist
-of a single task. A video analytics pipeline, a scientific workflow or a multi-stage inference service is a directed
-acyclic graph (DAG) of tasks that exchange data, and its completion time is set by the longest chain of dependent
-computation and transfer. Second, the quantities that the decision depends on are uncertain at planning time, because
-wireless bandwidth fluctuates, servers are shared and task workloads vary with their input. When only bounds on these
-quantities are known, each objective becomes an interval and the decision problem becomes an interval multi-objective
-optimisation problem.
+Consider a traffic camera or a smartphone that runs a video analytics application (Fig.~\ref{fig:scenario}). Each
+batch of frames passes through a chain of dependent tasks: the frames are decoded, objects are detected and tracked,
+and the tracks are aggregated into an alert or a report. The detector needs far more computation than the device can
+deliver within its time and battery budget, while a nearby edge server or a cloud data centre can run it much faster.
+Offloading a task, however, means sending its input over a wireless link, which takes time and transmit energy, and
+paying for the server time it uses. Where each task should run is therefore a decision with three conflicting goals:
+finish the application quickly, use little of the device's battery and pay little for edge and cloud computation.
+Health monitoring, augmented reality and multi-stage inference services raise the same question.
 
-Interval multi-objective evolutionary algorithms handle such problems by comparing solutions through interval
+Two features of such deployments make this decision hard. First, an application rarely consists of a single task. It is
+a directed acyclic graph (DAG) of tasks that exchange data, and its completion time is set by the longest chain of
+dependent computation and transfer, the critical path. Placing one task changes the transfer times on all its incoming
+and outgoing dependencies, so tasks cannot be placed one by one. Second, the quantities the decision depends on are
+uncertain when the plan is made. Wireless bandwidth fluctuates, edge servers are shared with other users, and the
+workload of a task varies with its input. Often only a range is known for each of these quantities, for example that
+the uplink rate lies between 9 and 12\,Mbit/s. Each objective then becomes an interval of possible values, and choosing
+the placement becomes an interval multi-objective optimisation problem.
+
+\begin{figure}[pos=htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/scenario.pdf}
+\caption{Application scenario. A video analytics application on a camera or phone is a DAG of dependent tasks. Each
+task may run on the device, on an edge server or in the cloud. The wireless rate, the server capacity and the
+workloads are known only within bounds, so the completion time, device energy and cost of a placement are intervals.}
+\label{fig:scenario}
+\end{figure}
+
+Interval multi-objective evolutionary algorithms (IMOEAs) handle such problems by comparing solutions through interval
 dominance and by favouring solutions with narrow objective intervals
-\citep{limbourg2005ipmoea,jin2023imoeadawn,cui2024imeaied}. The most recent of them for offloading, IMOEA-DQN
-\citep{jin2026imoeadqn}, selects each new population in three tiers. A share $\alpha$ of the places is filled by
-convergence (an interval dominance degree), a share $\beta$ by diversity (an interval crowding distance) and a share
-$\gamma$ by uncertainty, and a deep Q-network chooses $(\alpha, \beta, \gamma)$ in every generation. The method was
-formulated for independent tasks in a cloud--edge--end system with interval resources.
+\citep{gan2023imoead,jin2023imoeadawn,cui2024imeaied}. The most recent of them for offloading is IMOEA-DQN
+\citep{jin2026imoeadqn}, an interval multi-objective evolutionary algorithm driven by a deep Q-network (DQN). It
+selects each new population in three tiers. A share $\alpha$ of the places goes to the best solutions by convergence
+(an interval dominance degree), a share $\beta$ by diversity (an interval crowding distance) and a share $\gamma$ by
+uncertainty (the width of the objective intervals), and the DQN chooses $(\alpha, \beta, \gamma)$ in every generation.
+IMOEA-DQN was formulated for independent tasks. This paper extends it to applications made of dependent tasks and finds
+that two of its parts do not carry over. The first is the convergence tier. At the possibility threshold of 0.5 that
+it uses, interval dominance is Pareto dominance on the interval midpoints, and once most of the population is mutually
+non-dominated almost all solutions share the best convergence value. The tier must still fill a fixed number of places,
+so an unspecified tie-break decides which solutions survive, and the search drifts instead of converging. The second
+is the learned controller of $(\alpha, \beta, \gamma)$, which does not beat a well-chosen fixed setting because the
+reward it learns from in each generation carries almost no signal.
 
-This paper extends that line of work to DAG applications and finds that two parts of the method do not carry over. The
-first is the interval dominance degree, which loses its selection pressure once most of the merged population is
-mutually non-dominated. At the possibility threshold of 0.5 interval dominance is Pareto dominance on the interval
-midpoints, so this is the familiar loss of Pareto pressure, but it disables a tier that must fill a fixed number of
-places. More pool members then share the best value than there are convergence places, and the tie-break, which Jin et
-al.\ leave unspecified, decides the tier. On our instances this happens for 86--100\% of the convergence places from
-generation 100 onwards, and at the end of a run 117--121 of the 210 pool members share the best value for 88 places. On
-the 1000-task workflows, the backbone of IMOEA-DQN run with the same fixed action as our method ends with an IGD about
-six times higher. The second is the learned controller of $(\alpha, \beta, \gamma)$, which does not beat a well-chosen
-fixed action because the per-generation reward it learns from carries almost no signal.
+We therefore propose the Decomposition-Ranked Interval Multi-Objective Evolutionary Algorithm (\ours{}) for offloading
+DAG workflows in uncertain cloud--edge--end environments. The design choices follow from the problem. An evolutionary
+algorithm suits it because the decision combines a discrete placement with a task order, scheduling a DAG is NP-hard
+even with exact data \citep{topcuoglu2002heft}, and a population yields a whole set of trade-offs between time, energy
+and cost in one run, from which a user can pick. An interval model suits it because it needs only the bounds of each
+uncertain quantity, whereas stochastic models need probability distributions that are rarely known for a wireless link
+or a shared server. \ours{} keeps the three-tier selection of IMOEA-DQN, so that the diversity and uncertainty tiers
+remain available, and replaces its convergence ranking by the best-position Tchebycheff rank of Multiple Single
+Objective Pareto Sampling (MSOPS) \citep{hughes2003msops}. Under this rank only the best solution of each weighted
+subproblem receives the top value, and the other solutions are ordered by how close they come to the best of some
+subproblem. The tier therefore keeps a meaningful order after the population has converged, and the rank needs no
+parameter beyond the weight vectors that decomposition methods already use. Alternatives such as hypervolume contributions are
+expensive with many solutions, and the reference-point niching of NSGA-III acts only on the last front that is
+admitted. Parents mate with neighbours in objective space, as in the multi-objective evolutionary algorithm based on
+decomposition (MOEA/D) \citep{zhang2007moead}, so that the rank's focus on separate regions of the front is not undone
+by crossover between distant solutions.
 
-We propose \ours{}, an interval multi-objective evolutionary algorithm for offloading DAG workflows in uncertain
-cloud--edge--end environments. The contributions of this paper are as follows.
+The contributions of this paper are as follows.
 \begin{enumerate}
-\item An interval critical-path model of DAG offloading to the device, edge servers and the cloud, with makespan,
-  device energy and cost as interval objectives, task placement and task order as decision variables, and data transfer
-  along every dependency. For single-task applications it reduces exactly to the model of \citet{jin2026imoeadqn}
-  (Section~\ref{sec:model}).
-\item A DAG-valid two-string encoding with precedence-preserving crossover and mutation, which makes every offspring
-  feasible without repair (Section~\ref{sec:variation}).
-\item An analysis of why the interval dominance degree stalls as a convergence tier, and a remedy that uses an interval
-  version of the best-position Tchebycheff rank of MSOPS \citep{hughes2003msops} as the convergence tier, breaks its ties
-  by crowding distance and restricts mating to neighbours in objective space (Sections~\ref{sec:stall}
-  and~\ref{sec:rankc}). The rank comes from MSOPS and the mating restriction from MOEA/D. Their combination inside a
-  dominance-, diversity- and uncertainty-aware selection, the analysis and the experimental evidence are new, and the
-  ablation shows that the gain needs both.
+\item An interval critical-path model of DAG offloading to the device, edge servers and the cloud, with task placement
+  and task order as decision variables and data transfer along every dependency. It minimises three interval
+  objectives: the total makespan, which adds up the time each application needs from submission to the return of its
+  last result; the device energy spent on local computation, transmission and idle waiting; and the monetary cost of
+  edge and cloud computation. For applications with a single task it reduces exactly to the model of
+  \citet{jin2026imoeadqn}.
+\item A two-string encoding of placement and task order with precedence-preserving crossover and mutation, which keeps
+  every offspring a valid schedule without repair.
+\item An analysis of why the interval dominance degree stalls as a convergence tier, and a remedy that ranks
+  convergence by the interval MSOPS rank, breaks its ties by crowding distance and restricts mating to neighbours in
+  objective space. The MSOPS rank and the MOEA/D mating restriction are existing components. What is new is their use
+  inside a selection that also covers diversity and uncertainty, together with the analysis of the stall and an
+  ablation showing that neither component alone gives the improvement.
 \item An analysis of learned control of the selection weights with three learner designs, each with and without a
-  graph attention network that encodes the DAG, and a reward audit that explains why none of them beats a fixed action
-  (Section~\ref{sec:learned}).
-\item An evaluation on 57 instances (Jin et al.'s instance sizes and five scientific workflow families with up to 1000
-  tasks), plus 15 instances with 2000 tasks for scalability, against four interval evolutionary algorithms, NSGA-II,
-  NSGA-III, IMOEA-DQN and list-scheduling heuristics. It includes a robustness check of the normalisation, a Monte Carlo
-  study of how conservative the interval objectives are, and an account of where the method is weaker
-  (Sections~\ref{sec:experiments} and~\ref{sec:discussion}).
+  graph attention network that encodes the DAG, and a reward audit that explains why none of them beats a fixed action.
+\item An evaluation on 57 instances (the instance sizes of Jin et al.\ and five scientific workflow families with up to
+  1000 tasks), plus 15 instances with 2000 tasks for scalability, against four interval evolutionary algorithms, the
+  non-dominated sorting genetic algorithms NSGA-II and NSGA-III, IMOEA-DQN and list-scheduling heuristics. It includes a
+  robustness check of the normalisation, a Monte Carlo study of how conservative the interval objectives are, and an
+  account of where the method is weaker.
 \end{enumerate}
-
-On Jin et al.'s instance sizes, \ours{} has the best IGD and hypervolume on all 12 instances, with a mean IGD 62\% lower
-than that of IMOEA/D. On the 45 workflow instances it is better than IMOEA/D on 43 instances in IGD and on 42 in
-hypervolume, at about the same running time. At 1000 and 2000 tasks it keeps the hypervolume lead, while IMOEA/D covers
-the cheapest schedules better and the IGD values are level.
 
 The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related work,
 Section~\ref{sec:model} formulates the problem and Section~\ref{sec:method} presents \ours{}.

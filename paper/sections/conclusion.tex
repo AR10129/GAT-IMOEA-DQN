@@ -11,14 +11,19 @@ selection weights does not improve on a fixed choice. \ours{} replaces
 the convergence ranking with an interval version of the best-position Tchebycheff rank of MSOPS, breaks its ties by
 crowding distance, mates neighbours in objective space and fixes the selection weights on training instances.
 
-On the instance sizes of Jin et al., \ours{} has the best IGD and hypervolume on every instance, with a mean IGD 62\%
-lower than that of IMOEA/D. On five families of scientific workflows with 100 to 1000 tasks, it is better than IMOEA/D,
-the strongest baseline, on 43 of 45 instances in IGD and on 42 in hypervolume, at about the same running time. The
-ablation attributes the gain to the combination of the new rank and neighbourhood mating. Under sampled realisations
-the methods keep their order, and the predicted intervals turn out conservative, with most realised values in the
-middle half of each interval. At 1000 and 2000 tasks the advantage
-becomes smaller. \ours{} keeps the higher hypervolume, but IMOEA/D reaches cheaper solutions at the cost end of the
-front, and the IGD values become level and depend on the reference front.
+On the 12 random-DAG instances of Suite A, \ours{} has the best IGD and hypervolume on every instance, with a mean IGD
+62\% lower than that of IMOEA/D, the strongest of the eight compared algorithms. On the 45 instances built from five
+families of scientific workflows with 100 to 1000 tasks, its mean IGD is 28\% lower than that of IMOEA/D, and it is
+significantly better on 43 instances in IGD and on 42 in hypervolume, at about the same running time. In terms of the
+three objectives, the fronts of \ours{} reach a best makespan and a best device energy within 4\% of those of IMOEA/D on
+the instances with up to 500 tasks, and schedules that are cheaper by a median of 52\% on Suite A and 16--81\% on the
+100- and 400-task workflows. On the 1000-task workflows the trade-off reverses: \ours{} reaches a 27\% shorter best
+makespan and a 4\% lower best energy, and IMOEA/D a 17\% cheaper schedule. Against its predecessor IMOEA-DQN, \ours{}
+reaches a 4--14\% shorter best makespan, a 1--2\% lower best energy and a 43--94\% lower best cost. The ablation
+attributes the gain to the combination of the new rank and neighbourhood mating. Under sampled realisations the
+methods keep their order, and the predicted intervals turn out conservative, with most realised values in the middle
+half of each interval. At 2000 tasks the IGD values of \ours{} and IMOEA/D are level, although \ours{} keeps the higher
+hypervolume on 13 of 15 instances.
 
 Three directions for future work follow from these results. The first is to close the gap at the cost end of the front
 on large workflows, for example by combining the three-tier selection with the steady-state replacement per subproblem

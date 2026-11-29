@@ -1,64 +1,108 @@
-% Related work. Sources: docs/novelty_check.md (W1); references added in the revision were checked against Crossref.
-\section{Related work}
+% Related work. Revised after the supervisor's comments (2026-11-29): overview, recent work, comparison table,
+% novelty and research gap. References checked against Crossref; table entries follow each paper's abstract.
+\section{Related Work}
 \label{sec:related}
 
-\subsection{Offloading and scheduling dependent tasks}
-Offloading in mobile edge computing was first studied for independent tasks, where each task is placed on its own and
-the objectives add up over tasks. Multi-objective evolutionary algorithms are a common tool in this setting
-\citep{chai2023offloading}. Applications with dependent tasks require a scheduling view, because the makespan follows
-the critical path of the task graph and the data passed between two tasks cost time and energy whenever they run on
-different nodes. List-scheduling heuristics such as HEFT \citep{topcuoglu2002heft} build a schedule task by task in a
-priority order, and MOHEFT \citep{durillo2014moheft} extends HEFT to the trade-off between makespan and cost of
-workflows in the cloud. Evolutionary algorithms optimise the placement of workflow tasks for several objectives in
-mobile edge computing as well, for example by clustering the tasks of several workflows before the search
-\citep{pan2023multiworkflow}. These models treat bandwidth, CPU speed and workload as known values.
+This section reviews four lines of work that the paper builds on. Section~\ref{sec:rw_offload} covers the offloading
+and scheduling of dependent tasks with and without uncertainty, Section~\ref{sec:rw_interval} interval multi-objective
+evolutionary algorithms, Section~\ref{sec:rw_hybrid} algorithms that combine Pareto dominance with decomposition, and
+Section~\ref{sec:rw_learned} learned control of evolutionary algorithms. Table~\ref{tab:related} compares the most
+recent studies with this work, and Section~\ref{sec:rw_gap} states the research gap.
 
-Uncertainty in DAG scheduling has mostly been handled outside interval methods. Stochastic approaches model task times
-as random variables with known distributions and schedule for the expected makespan or its distribution
-\citep{tang2011stochastic,li2015stochastic}. Robust approaches measure how strongly a schedule's makespan reacts to
-deviations of the task times and optimise this robustness together with the makespan \citep{canon2010robust}, and
-fuzzy approaches describe uncertain quantities by membership functions \citep{farid2020fuzzy}. An interval model needs
-only bounds on each quantity and no distribution, which suits offloading, where the range of the bandwidth or of a
-server's spare capacity is easier to state than its distribution. \citet{shi2023workflowmigration} consider dependent
-workflows with interval bandwidth and computing power, but they study the migration of workflows between edge servers,
-not their placement and ordering over devices, edge servers and the cloud. Among the interval offloading studies we
-found, our model is the first to compute an interval makespan along the critical path of a DAG over all three tiers
-with both placement and order as decision variables. It reduces to the independent-task model of
-\citet{jin2026imoeadqn} when every application has one task.
+\subsection{Offloading and Scheduling Dependent Tasks}
+\label{sec:rw_offload}
+Early offloading studies treat the tasks of a device as independent. Each task is then placed without regard to the
+others, and the total time, energy or cost is simply the sum over the tasks. Multi-objective evolutionary algorithms
+are a common tool in this setting \citep{chai2023offloading}. Applications made of dependent tasks need a scheduling
+view instead, because the makespan follows the critical path of the task graph and the data passed between two tasks
+cost time and energy whenever the tasks run on different nodes. MOHEFT \citep{durillo2014moheft} extends the HEFT list
+scheduler \citep{topcuoglu2002heft} to the trade-off between makespan and cost of workflows in the cloud.
+\citet{pan2023multiworkflow} offload several workflows in mobile edge computing with a clustering evolutionary
+algorithm that minimises cost and energy under deadlines, and \citet{liu2026omsd} schedule DAG applications that
+arrive online at edge servers and devices with a dynamic priority list. These models treat bandwidth, CPU speed and
+workload as known values.
 
-\subsection{Interval multi-objective evolutionary algorithms}
+Uncertainty in workflow scheduling has mostly been handled by stochastic models, which describe task execution times
+by probability distributions. \citet{liu2021nosf} schedule workflows that arrive online with uncertain execution
+times on rented cloud machines to reduce the rental cost under deadlines, and \citet{wang2026rwsut} decompose a
+workflow's reliability requirement into task-level constraints that adapt as tasks finish. Fuzzy approaches describe
+uncertain quantities by membership functions instead \citep{farid2020fuzzy}. An interval model needs only bounds on
+each quantity and no distribution, which suits offloading, where the range of the bandwidth or of a server's spare
+capacity is easier to state than its distribution. \citet{shi2023workflowmigration} consider dependent workflows with
+interval bandwidth and computing power, but they study the migration of workflows between edge servers, not their
+placement and ordering over devices, edge servers and the cloud.
+
+\subsection{Interval Multi-Objective Evolutionary Algorithms}
+\label{sec:rw_interval}
 Interval multi-objective problems are solved either by turning them into crisp problems, for example through interval
 midpoints and widths, or by comparing intervals directly. IP-MOEA \citep{limbourg2005ipmoea} extends Pareto dominance to
 interval vectors and crowds by the hypervolume contributions of the interval bounds. Methods based on decomposition
 compare solutions on scalarised subproblems. IMOEA/D \citep{gan2023imoead} decomposes an interval problem by reference
-vectors that it adapts during the run, IMOEA/D-AWN \citep{jin2023imoeadawn} adapts
-the weight vectors and neighbourhood sizes with an interval sparsity measure, and IMOEA/D-DAW \citep{zhang2026imoeaddaw}
-uses interval Tchebycheff and penalty-based scalarisations with dynamic neighbourhoods for robot path planning.
-IMEA-IED \citep{cui2024imeaied} compares intervals by an information-entropy dominance and selects within niches, and
-IMaOEACI \citep{cai2025imaoeaci} steers an interval many-objective search by an individual comprehensive indicator for
-vehicle selection in federated learning. The method closest to ours is IMOEA-DQN \citep{jin2026imoeadqn}, whose
-three-tier environmental selection uses the interval dominance degree, the interval crowding distance and an
-uncertainty dominance, with the shares chosen by a deep Q-network \citep{mnih2015dqn}. None of these methods uses a
-weight-vector rank as one tier of a dominance-, diversity- and uncertainty-aware selection.
+vectors that it adapts during the run, IMOEA/D-AWN \citep{jin2023imoeadawn} adapts the weight vectors and neighbourhood
+sizes with an interval sparsity measure, and IMOEA/D-DAW \citep{zhang2026imoeaddaw} uses interval Tchebycheff and
+penalty-based scalarisations with dynamic neighbourhoods for robot path planning. IMEA-IED \citep{cui2024imeaied}
+compares intervals by an information-entropy dominance and selects within niches, and IMaOEACI \citep{cai2025imaoeaci}
+steers an interval many-objective search by an individual comprehensive indicator for vehicle selection in federated
+learning. The method closest to ours is IMOEA-DQN \citep{jin2026imoeadqn}, whose three-tier environmental selection
+uses the interval dominance degree, the interval crowding distance and an uncertainty dominance, with the shares chosen
+by a deep Q-network \citep{mnih2015dqn}. None of these methods uses a weight-vector rank as one tier of a dominance-,
+diversity- and uncertainty-aware selection.
 
-\subsection{Combining dominance and decomposition}
+\begin{table*}[pos=tbp]
+\caption{Comparison of recent studies on workflow scheduling and offloading and on interval multi-objective
+evolutionary algorithms (IMOEAs) with this work.}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}
+>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}
+>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Study & Problem & Tasks & Uncertainty & Objectives & Method \\
+\midrule
+\citet{liu2021nosf} & online workflow scheduling, cloud & DAG & stochastic execution time & rental cost (deadline) & heuristic \\
+\citet{pan2023multiworkflow} & multi-workflow offloading, edge & DAG & none & cost, energy (deadline) & clustering MOEA \\
+\citet{shi2023workflowmigration} & workflow migration, edge & DAG & interval bandwidth and computing power & several (many-objective) & interval many-objective EA \\
+\citet{liu2026omsd} & online multi-DAG offloading, edge & DAG & none & completion time & priority list scheduling \\
+\citet{wang2026rwsut} & workflow scheduling, cloud & DAG & stochastic execution time & reliability, cost (deadline) & heuristic \\
+\citet{gan2023imoead}, \citet{jin2023imoeadawn}, \citet{cui2024imeaied} & general interval problems & -- & interval & general & IMOEAs (decomposition, entropy dominance) \\
+\citet{cai2025imaoeaci}, \citet{zhang2026imoeaddaw} & vehicle selection, robot path planning & -- & interval & application-specific & IMOEAs (indicator, decomposition) \\
+\citet{jin2026imoeadqn} & task offloading, cloud--edge--end & indep. & interval & latency, energy, cost & three-tier IMOEA with DQN \\
+This work & DAG offloading, cloud--edge--end & DAG & interval & makespan, energy, cost & three-tier IMOEA with MSOPS rank \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Combining Dominance and Decomposition}
+\label{sec:rw_hybrid}
 The loss of selection pressure when most of a population is non-dominated is well known for problems with many
-objectives \citep{ishibuchi2008review}. Interval dominance at the usual possibility threshold of 0.5 is Pareto dominance
-on interval midpoints (Section~\ref{sec:intervals}), so the stall we report in Section~\ref{sec:stall} is this familiar
-effect. What we add is that it already disables the convergence tier of the three-tier selection with three
-objectives, because the tier needs a strict order on more than $\alpha N$ solutions. Several crisp algorithms combine
-Pareto dominance with weight vectors or reference points. NSGA-III \citep{deb2014nsga3} niches the last front by
-reference directions, MOEA/DD \citep{li2015moeadd} uses dominance and decomposition together, and $\theta$-DEA
-\citep{yuan2016thetadea} defines a dominance relation on decomposition distances. The rank used by \ours{} comes from
-MSOPS \citep{hughes2003msops}, which ranks a solution by its best position over the orderings induced by a set of
-weighted min--max scores. Global WASF-GA \citep{saborido2017gwasfga} classifies a population into fronts by achievement
-scalarising functions over weight vectors. \ours{} applies the MSOPS rank to interval midpoints and uses it as the
-convergence tier of the three-tier selection, which keeps the diversity and uncertainty tiers of the interval setting.
+objectives \citep{ishibuchi2008review}. Interval dominance at the usual possibility threshold of 0.5 reduces to Pareto
+dominance on interval midpoints, so interval methods inherit this loss of pressure. A selection tier that must fill a
+fixed number of places is hit by it already with three objectives, because the tier needs a strict order on more than
+$\alpha N$ solutions. Several crisp algorithms combine Pareto dominance with weight vectors or reference points.
+NSGA-III \citep{deb2014nsga3} niches the last front by reference directions, MOEA/DD \citep{li2015moeadd} uses
+dominance and decomposition together, and $\theta$-DEA \citep{yuan2016thetadea} defines a dominance relation on
+decomposition distances. MSOPS \citep{hughes2003msops} ranks a solution by its best position over the orderings
+induced by a set of weighted min--max scores, and Global WASF-GA \citep{saborido2017gwasfga} classifies a population
+into fronts by achievement scalarising functions over weight vectors.
 
-\subsection{Learned control of evolutionary algorithms}
+\subsection{Learned Control of Evolutionary Algorithms}
+\label{sec:rw_learned}
 Reinforcement learning has been used to choose the operators, parameters or selection weights of evolutionary
 algorithms during the run \citep{song2024rlea}. IMOEA-DQN \citep{jin2026imoeadqn} learns the selection weights from the
-change in a population indicator after every generation. Negative results are rarely reported. Our analysis in
-Section~\ref{sec:learned} shows that for this problem the per-generation reward is too noisy, and the room for an
-adaptive schedule too small, for learned control to beat a fixed action, and that a graph attention encoder
-\citep{velickovic2018gat} of the DAG does not change this.
+change in a population indicator after every generation. Whether such control pays off is rarely checked against a
+carefully chosen fixed setting, and negative results are seldom reported.
+
+\subsection{Novelty and Research Gap}
+\label{sec:rw_gap}
+Table~\ref{tab:related} shows three gaps. First, the studies of dependent tasks either assume exact data or model
+uncertainty by probability distributions, and the one interval study of workflows addresses migration between edge
+servers rather than the placement and ordering of tasks over device, edge and cloud. Among the studies we found, no
+model computes an interval makespan along the critical path of a DAG over all three tiers. Second, the interval
+evolutionary algorithms have been designed for general test problems or for applications other than offloading, and
+the only one built for offloading, IMOEA-DQN, assumes independent tasks. How its three-tier selection behaves when the population converges
+on a DAG problem has not been examined. Third, learned control of the selection weights has not been compared with a
+fixed setting chosen on separate instances. This paper addresses these gaps with an interval critical-path model of
+DAG offloading over the three tiers, an algorithm whose convergence tier keeps its selection pressure, and an
+analysis of when learned control helps. The model reduces to that of \citet{jin2026imoeadqn} when every application
+has one task.
