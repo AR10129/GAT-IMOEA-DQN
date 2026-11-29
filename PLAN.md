@@ -868,6 +868,18 @@ setting for comparability and three-tier energy as a sensitivity study.
     not public), M7 (tune IMOEA/D T and weight count), M8 (MOEA/D, MOEA/DD or theta-DEA on midpoints), more DQN
     runs. Still open, need the author: corresponding email, ORCID, Zenodo deposit, repo rename, Fig. 4 3-D view.
 
+- [x] W7. Supervisor's marked-up PDF (2026-11-29, 61 comments), all applied: application scenario in abstract and
+  introduction with a new Fig. 1 (scripts/scenario_figure.py); results removed from the introduction; full forms
+  (DR-IMOEA, IMOEA-DQN, DQN, MSOPS, MOEA/D, NSGA); design choices justified; section pointers and "as in Jin et al."
+  removed where marked. Related work: overview, three recent references (Liu 2021 NOSF, Liu 2026 DPLS, Wang 2026
+  RWSUT; Crossref + abstracts), comparison Table 1, Novelty and Research Gap subsection. Model: system model moved
+  first, interval bounds and C/f defined, objectives explained with a two-task worked example, problem statement
+  written out. Method: overview, Rank C/D/U defined before use, worked examples for POX/DAEC and R_IN vs R_C
+  (checked with operators._pox_py), action sweep table and procedure, complexity derivation moved into the paper.
+  Results: section overview, per-objective best makespan/energy/cost table (scripts/objective_extremes.py, medians:
+  vs IMOEA/D Suite A +4/+3/-52%, workflows 1000 tasks -27/-4/+17%), scalability paragraph, Title Case headings.
+  Paper is now 17 pages.
+
 ## Risks
 
 - C3 judged incremental ("just MSOPS inside Jin et al.") → W1 confirmed the rank is MSOPS's; make the diagnosis (tie

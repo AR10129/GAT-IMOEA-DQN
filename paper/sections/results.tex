@@ -1,9 +1,18 @@
 % Results and discussion. Numbers from paper/tables/* (scripts/build_paper.py), results/stats/e5_convergence.*,
 % results/stats/e7_montecarlo.*, scripts/paper_figures.py; supplement items via \Sref.
-\section{Results and discussion}
+\section{Results and Discussion}
 \label{sec:results}
 
-\subsection{Overall comparison}
+This section reports the results in the order of the questions they answer. Section~\ref{sec:overall} compares all
+methods on both suites, by quality indicators and by the makespan, energy and cost they reach, and
+Section~\ref{sec:significance} tests whether the differences are significant. Sections~\ref{sec:fronts}
+and~\ref{sec:convergence} look at the final fronts and at how fast the methods converge. Section~\ref{sec:ablation}
+measures what each component of \ours{} contributes, Section~\ref{sec:sensitivity} how the results change with the
+model settings and the problem size, and Section~\ref{sec:montecarlo} how the fronts behave under realised values and
+how long the methods run. Section~\ref{sec:learned} examines learned control of the selection weights.
+
+\subsection{Overall Comparison}
+\label{sec:overall}
 Table~\ref{tab:summary} summarises the results on both suites. On Suite A, \ours{} has the best IGD and HV on all 12
 instances, a mean IGD 62\% lower than that of IMOEA/D, which is the strongest baseline, and the first Friedman rank on
 both metrics. On Suite B it is better than IMOEA/D on 43 of the 45 instances in IGD and on 42 in HV. IMEA-IED, IP-MOEA,
@@ -26,7 +35,19 @@ training instances, an uncertainty share of $\gamma = 1/6$ narrows the intervals
 (Fig.~\Sref{fig:a3_tradeoff}), so a user who values predictable performance can trade some convergence for precision.
 The methods with the narrowest intervals, IMOEA-DQN and the heuristics, owe them to very small fronts.
 
-\subsection{Statistical significance}
+The indicators summarise whole fronts. Table~\ref{tab:objectives} shows what they mean for the three objectives, by
+comparing the best makespan, the best device energy and the best cost found in the final fronts. Against IMOEA/D, the
+best makespan and the best energy of \ours{} are within 4\% on Suite A and on the workflows with up to 400 tasks, while
+its cheapest schedule costs a median 52\% less on Suite A, 81\% less on the 100-task workflows and 16\% less on the
+400-task workflows. On the 1000-task workflows the trade-off reverses: \ours{} reaches a 27\% shorter best makespan and
+a 4\% lower best energy, whereas IMOEA/D reaches a 17\% cheaper schedule. Against its predecessor IMOEA-DQN, \ours{}
+reaches a lower value in all three objectives on every group of instances, with a 4--14\% shorter best makespan, a
+1--2\% lower best energy and a 43--94\% lower best cost.
+
+\input{tables/objectives}
+
+\subsection{Statistical Significance}
+\label{sec:significance}
 Fig.~\ref{fig:cd} shows the mean Friedman ranks of all methods on Suite B. On IGD, \ours{} (rank 1.29) is significantly
 better than every method except IMOEA/D and IMOEA/D-AWN, whose ranks lie within the critical difference of 2.02. The
 same holds on HV, where \ours{} has rank 1.09. The per-instance Wilcoxon tests in Table~\ref{tab:summary} also separate
@@ -53,7 +74,7 @@ Suite A and on Suite B up to 400 tasks stays the same, and so does every HV verd
 the lower IGD on 6--9 of the 15 instances when only the strong methods form the pool. We therefore base the 1000-task
 comparison on HV, where \ours{} is better on 12 of 15 instances.
 
-\subsection{Pareto front analysis}
+\subsection{Pareto Front Analysis}
 \label{sec:fronts}
 Fig.~\ref{fig:fronts} compares the final fronts of \ours{} and three other methods on a Suite A instance and a large
 Suite B instance, using for each method the run with the median IGD. On medium-250, the front of \ours{} reaches a lower
@@ -96,7 +117,7 @@ Suite B instances (data $\times 20$).}
 \label{fig:e5_convergence}
 \end{figure*}
 
-\subsection{Ablation study}
+\subsection{Ablation Study}
 \label{sec:ablation}
 Table~\ref{tab:ablation} builds \ours{} step by step from IMOEA-DQN (fixed) on the 12 Suite A instances. Its values are
 normalised over the rows of this table and are therefore not comparable with those of Table~\ref{tab:summary}. The
@@ -113,20 +134,31 @@ selection weights.
 
 \input{tables/ablation}
 
-\subsection{Sensitivity and scalability}
+\subsection{Sensitivity and Scalability}
 \label{sec:sensitivity}
-Table~\ref{tab:sensitivity} changes one setting of the 400-task workflows at a time. \ours{} keeps the lower mean IGD
-with halved and doubled interval widths and bandwidth, with one or six edge servers, and when edge servers queue tasks
-instead of sharing their capacity. IMOEA/D comes close in two settings. When the energy of all three tiers is counted,
-it is better in IGD on 3 of 5 workflows and in HV on 4, and with doubled interval widths it is better in HV on 2. At
-2000 tasks, \ours{} has the higher HV on 13 of 15 instances and narrower intervals (imprecision 63.2 against 74.6),
-while the IGD values are level (5 wins, 6 losses and 4 ties for IMOEA/D). As on cybershake-1000, the IGD wins of
-IMOEA/D come from the cost end of the front, and the front of \ours{} dominates 64--79\% of the IMOEA/D front where the
-two overlap.
+\emph{Sensitivity.} Table~\ref{tab:sensitivity} changes one setting of the 400-task workflows at a time. \ours{} keeps
+the lower mean IGD with halved and doubled interval widths and bandwidth, with one or six edge servers, and when edge
+servers queue tasks instead of sharing their capacity. IMOEA/D comes close in two settings. When the energy of all three
+tiers is counted, it is better in IGD on 3 of 5 workflows and in HV on 4, and with doubled interval widths it is better
+in HV on 2.
+
+\emph{Scalability.} To test how the methods scale with the size of the DAG, we ran \ours{}, IMOEA/D, NSGA-II and
+IMOEA-DQN (fixed) 10 times on 15 further instances with 2000 tasks, one workflow from each family with data sizes
+$\times 1$, $\times 20$ and $\times 100$, with the same population and budget as before (last row of
+Table~\ref{tab:sensitivity} and Table~\Sref{tab:scalability}). The search space grows with the number of tasks, while
+the number of evaluations stays at 105,105. Up to 1000 tasks the mean IGD of \ours{} stays about 30\% below that of
+IMOEA/D at every size, but at 1000 tasks the comparison already depends on the normalisation
+(Section~\ref{sec:significance}), and at 2000 tasks the IGD values are level, with 5 wins, 6 losses and 4 ties for
+IMOEA/D. \ours{} still has the higher HV on 13 of the 15 instances and narrower intervals (imprecision
+63.2 against 74.6). As on cybershake-1000, the IGD wins of IMOEA/D come from the cost end of the front, and the front of
+\ours{} dominates 64--79\% of the IMOEA/D front where the two overlap. NSGA-II and IMOEA-DQN (fixed) remain worse on
+every instance. The running time scales well: a run of \ours{} takes only 1.8 times as long at 2000 tasks as at 100
+tasks (Section~\ref{sec:runtime}), because the cost of evaluation grows linearly with the size of the DAG and the
+population operations do not depend on it (Section~\ref{sec:complexity}).
 
 \input{tables/sensitivity}
 
-\subsection{Realised values and running time}
+\subsection{Realised Values and Running Time}
 \label{sec:montecarlo}
 \label{sec:runtime}
 To compare the fronts under realised values, we re-evaluated every final front under 200 crisp scenarios drawn
@@ -152,7 +184,7 @@ per run. This is about as long as IMOEA/D (27--59\,s) and IMOEA-DQN (fixed), les
 IMOEA/D-AWN and IMEA-IED, and 1.3--1.7 times as long as the NSGA family (Table~\Sref{tab:timing}). The running time
 grows only 1.8-fold from 100 to 2000 tasks, in line with the complexity given in Section~\ref{sec:complexity}.
 
-\subsection{Learned control of the selection weights}
+\subsection{Learned Control of the Selection Weights}
 \label{sec:learned}
 The central idea of IMOEA-DQN is to learn $(\alpha, \beta, \gamma)$ during the run. We tested whether learned control
 helps on top of the Tchebycheff Rank C with three DQN designs, each with and without a graph attention encoder of the

@@ -1,24 +1,32 @@
 % Experimental setup (journal format, 2026-11-19). Numbers from paper/tables (scripts/build_paper.py).
-\section{Experimental setup}
+\section{Experimental Setup}
 \label{sec:experiments}
 \label{sec:setup}
 
-\subsection{Benchmark instances}
-\emph{Suite A} reproduces the instance sizes of \citet{jin2026imoeadqn}, with 3, 6 or 10 edge servers, 100, 300 or 500
-tasks, and 20--250 devices that each submit a layered random DAG. Workloads are 1--5 Gcycles and data sizes 500--3000 KB
-as in Jin et al. They are used as given and multiplied by 20 to make communication matter, which gives 12 test
-instances. Another 36 instances generated with different seeds were used only to set the parameters of the method. \emph{Suite B} takes five
-scientific workflow families from WfCommons \citep{coleman2022wfcommons}, namely Cybershake, Epigenomics, Inspiral,
-Montage and Sipht, with 100, 400 and 1000 tasks, submitted by one device in Jin et al.'s small scenario (3 edge servers,
-6 devices). The other five devices submit no tasks and take no part in the problem. The scenario supplies the edge
-servers, the cloud and the links of the submitting device. Workloads and data sizes are mapped into Jin et al.'s ranges by an order-preserving logarithmic map, every
-quantity has a relative interval half-width of 5--30\%, and the data sizes are multiplied by 1, 20 or 100 to vary the
-communication-to-computation ratio, giving 45 instances. Fifteen further workflows with 2000 tasks test scalability.
+This section describes the experiments. Section~\ref{sec:benchmarks} introduces the two benchmark suites,
+Section~\ref{sec:compared} the compared algorithms and Section~\ref{sec:metrics} the performance metrics and
+statistical tests. All methods run on the same instances, encoding, operators and evaluator, so that the results differ
+only in the search strategy.
+
+\subsection{Benchmark Instances}
+\label{sec:benchmarks}
+\emph{Suite A} uses the system sizes of the offloading scenarios of \citet{jin2026imoeadqn}: 3, 6 or 10 edge servers,
+100, 300 or 500 tasks, and 20--250 mobile devices, each of which submits a layered random DAG. Workloads are 1--5
+Gcycles and data sizes 500--3000 KB. Each instance is used with these data sizes and with the data sizes multiplied by
+20, which makes communication matter, giving 12 test instances. Another 36 instances generated with different random
+seeds were used only to set the parameters of the method. \emph{Suite B} takes five scientific workflow families from
+WfCommons \citep{coleman2022wfcommons}, namely Cybershake, Epigenomics, Inspiral, Montage and Sipht, with 100, 400 and
+1000 tasks. Each workflow is submitted by one mobile device in a system with 3 edge servers and the cloud. The
+workloads and data sizes of the real workflow traces are rescaled to the ranges of Suite A by a logarithmic map that
+keeps their order, so that the largest task of a workflow remains the largest. Every quantity has a relative interval
+half-width of 5--30\%, and the data sizes are multiplied by 1, 20 or 100 to vary the ratio of communication to
+computation, giving 45 instances. Fifteen further workflows with 2000 tasks test scalability.
 Table~\ref{tab:params_main} lists the main parameters.
 
 \input{tables/params_main}
 
-\subsection{Compared algorithms}
+\subsection{Compared Algorithms}
+\label{sec:compared}
 We compare \ours{} with eight methods, all implemented on the same encoding, variation operators and evaluator and given
 the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $G_{\max} = 1000$:
 \begin{itemize}
@@ -33,11 +41,15 @@ the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $
   generation, and \emph{IMOEA-DQN (fixed)}, the same algorithm run with the fixed action $(5/6, 1/6, 0)$ of \ours{},
   which isolates the effect of Rank C, its tie-break and the mating.
 \end{itemize}
-Table~\Sref{tab:heuristics} of the supplementary material also reports six list-scheduling heuristics. Three of them
-place all tasks locally, on the nearest edge server or in the cloud, and three HEFT-style schedulers place each task by
-earliest finish time, lowest energy or lowest cost \citep{topcuoglu2002heft}.
+In addition, six list-scheduling heuristics show what simple rules achieve without search. Each produces a single
+schedule rather than a front, and all six order the tasks by decreasing upward rank, the length of the longest path of
+computation and transfer from the task to the end of the DAG, as in HEFT \citep{topcuoglu2002heft}. Three are fixed
+placements, which run every task on its own device, on the nearest edge server or in the cloud. The other three place
+the tasks one by one in this order, each on the reachable node that gives it the earliest finish time (classic HEFT),
+the lowest device energy or the lowest cost. Their results are reported in Table~\Sref{tab:heuristics} of the supplementary material.
 
-\subsection{Performance metrics and statistics}
+\subsection{Performance Metrics and Statistics}
+\label{sec:metrics}
 Each instance is normalised over the final fronts of the methods compared on it, so that every objective lies in
 $[0, 1]$. With $R$ the non-dominated union of the midpoints of these final fronts, the inverted generational distance of
 a front $P$ is
@@ -45,7 +57,7 @@ a front $P$ is
 \mathrm{IGD}(P) = \frac{1}{|R|} \sum_{r \in R} \min_{x \in P} \lVert r - m(\tilde F(x)) \rVert_2,
 \label{eq:igd}
 \end{equation}
-and, as in \citet{jin2026imoeadqn}, the hypervolume is the mean of the hypervolumes of the lower and the upper bounds,
+and the hypervolume is the mean of the hypervolumes of the lower and the upper bounds,
 $\mathrm{HV}(P) = \tfrac{1}{2}\big(\mathrm{HV}(\{F^L(x)\}) + \mathrm{HV}(\{F^U(x)\})\big)$, with reference point $1.1$ in
 every objective. IGD measures convergence and coverage (lower is better), and HV measures the dominated volume (higher
 is better). The imprecision $\sum_{x \in P} \sum_m w(\tilde F_m(x))$ measures the width of the predicted intervals.
@@ -55,7 +67,7 @@ and not to the optimum.
 Each table does this over its own rows, so values from different tables are not comparable. Fig.~\ref{fig:e5_convergence}
 uses the normalisation of Table~\ref{tab:summary}. For the main comparison (Table~\ref{tab:summary}), \ours{}, IMOEA/D and IMOEA-DQN (fixed)
 were run 30 times per instance and the other methods 10 times. The ablation, sensitivity and convergence studies use 10
-runs per variant, the study of learned control 4, and the stall analysis of Fig.~\ref{fig:a3_stall} 3. Each method is
+runs per variant, the study of learned control uses 4, and the stall analysis (Fig.~\ref{fig:a3_stall}) uses 3. Each method is
 compared with \ours{} on each instance by the Wilcoxon rank-sum test with Holm's correction \citep{holm1979} over the
 compared methods at $\alpha = 0.05$, with the Vargha--Delaney $A_{12}$ as effect size \citep{vargha2000}, and all
 methods are compared across instances by their mean Friedman ranks with the Nemenyi critical difference

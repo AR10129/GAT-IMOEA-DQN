@@ -14,6 +14,8 @@
 % Typography: the class sets headings, captions and table text in sans-serif; published EAAI articles use one serif
 % family throughout, so map the sans family to the body font (Charis with STIX maths, loaded by the class).
 \renewcommand{\sfdefault}{\rmdefault}
+% Narrow columns: let TeX stretch interword space a little rather than overrun the margin.
+\setlength{\emergencystretch}{1.5em}
 % Footer: the class prints "<short authors>: Preprint submitted to Elsevier" on the first page; this manuscript has not
 % been submitted anywhere yet, so keep only the short author line.
 \ExplSyntaxOn
@@ -50,21 +52,21 @@
 
 % The CAS abstract environment writes its body to a side file, so the text must be inline here.
 \begin{abstract}
-Offloading application tasks to edge servers or the cloud trades completion time against device energy and cost, while
-bandwidth and server capacity are uncertain at planning time. We formulate the offloading of directed acyclic graph
-(DAG) workflows in cloud--edge--end systems as an interval multi-objective problem that optimises task placement and
-task order for the makespan along the interval critical path, device energy and cost. Extending a recent
-reinforcement-learning-driven interval evolutionary algorithm to this problem, we find that its convergence ranking, an
-interval dominance degree that at its threshold amounts to Pareto dominance on interval midpoints, stops selecting once
-most of the population is mutually non-dominated, and that learning its selection weights does not beat a fixed choice
-because the per-generation reward is almost pure noise. The proposed \ours{} ranks convergence by an interval
-best-position Tchebycheff rank, mates neighbours in objective space and uses DAG-valid variation. We compare it with
-eight methods: IMOEA/D, IMOEA/D-AWN, IMEA-IED, IP-MOEA, NSGA-II, NSGA-III, the predecessor IMOEA-DQN and IMOEA-DQN
-with a fixed action. \ours{} has the best IGD and hypervolume on all 12 instances of the predecessor's sizes and beats
-the strongest baseline on 43 of 45 scientific-workflow instances in IGD and 42 in hypervolume, at a similar running
-time. At 1000--2000 tasks it keeps the higher hypervolume while IGD is level. Re-evaluated under sampled realisations,
-the predicted intervals prove conservative, with the central 95\% of realised makespans and energies covering less
-than half of the interval width.
+Applications such as video analytics on phones and cameras consist of dependent tasks, each of which can run on the
+device, on a nearby edge server or in the cloud. The placement decides how long the application takes, how much
+battery it uses and how much the user pays, yet bandwidth and server load are known only within bounds when the plan
+is made. We model this as an interval multi-objective problem that places and orders the tasks of directed acyclic
+graph (DAG) workflows over device, edge and cloud to minimise three interval objectives: the total makespan, the device
+energy and the monetary cost. The latest interval evolutionary algorithm for offloading selects solutions in three
+tiers, for convergence, diversity and uncertainty. On DAG workflows its convergence tier stops separating solutions
+once most of them are mutually non-dominated, and learning the tier shares with a deep Q-network does not help. We
+propose the Decomposition-Ranked Interval Multi-Objective Evolutionary Algorithm (DR-IMOEA). It ranks convergence by
+the best position of each solution over weighted Tchebycheff subproblems, mates neighbours in objective space and uses
+variation that keeps the task order valid. On 57 instances with up to 1000 tasks, DR-IMOEA lowers the inverted
+generational distance of the strongest of eight compared algorithms by 62\% on random DAGs and by 28\% on five
+scientific workflow families, where it is better on 43 of 45 instances. Its fronts reach schedules that are 16--52\%
+cheaper (median) at a best makespan and energy within 4\% of the baseline, at a similar running time. On the largest
+workflows the advantage narrows.
 \end{abstract}
 
 % Highlights are not part of the manuscript PDF: EAAI asks for them as a separate editable file in the submission

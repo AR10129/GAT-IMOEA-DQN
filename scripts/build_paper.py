@@ -55,7 +55,7 @@ LABEL = {"final": r"\ours{}", "imoead_orig": "IMOEA/D", "imoead_awn": "IMOEA/D-A
          "heuristics": "Heuristics"}
 SHORT = {"final": r"\ours{}", "imoead_orig": "IMOEA/D", "imoead_awn": "AWN", "imea_ied": "IED",
          "ip_moea_hv": "IP-MOEA", "nsga2_mid": "NSGA-II\\textsubscript{m}", "nsga2_int": "NSGA-II\\textsubscript{i}",
-         "nsga3_mid": "NSGA-III", "fixed_fav": "Jin bb.", "imoea_dqn": "IMOEA-DQN"}
+         "nsga3_mid": "NSGA-III", "fixed_fav": "IMOEA-DQN\\textsubscript{f}", "imoea_dqn": "IMOEA-DQN"}
 
 SUITE_A = ["suite_a_main", "suite_a_e2", "rerun_ipmoea_a", "rerun_imoeadqn_a"]
 SUITE_B = ["suite_b", "suite_b_e2", "rerun_ipmoea_b", "rerun_imoeadqn_b"]
@@ -125,7 +125,8 @@ GAT_PAIRS = [("jin", "suite_a_main", "trained_stable", "trained_nogat_stable",
 FIGURES = {"e5_convergence": "scripts/convergence.py (E5)", "a3_stall": "scripts/a3_tiers.py --stall (A3)",
            "a3_tradeoff": "scripts/a3_tiers.py (A3)", "d1_reward_audit": "scripts/d1_learning.py (D1)",
            "d1_training": "scripts/d1_learning.py (D1)", "system_model": "scripts/system_figure.py (R2)",
-           "fronts": "scripts/paper_figures.py", "cd_diagram": "scripts/paper_figures.py"}
+           "fronts": "scripts/paper_figures.py", "cd_diagram": "scripts/paper_figures.py",
+           "scenario": "scripts/scenario_figure.py"}
 # hand-written LaTeX the preview also inputs (paths relative to paper/)
 STATIC = ["algorithms/drimoea", "sections/complexity", "sections/discussion"]
 
