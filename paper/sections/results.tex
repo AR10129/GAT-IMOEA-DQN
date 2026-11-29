@@ -48,8 +48,7 @@ instances in IGD and IMOEA/D-AWN on 43. With Holm's correction over all 405 comp
 of per instance, these counts become 42 and 41 in IGD and 42 and 44 in HV, and every verdict on Suite A stays the same.
 The effects are large. The Vargha--Delaney $A_{12}$, the probability that a run of \ours{} reaches a lower IGD than a
 run of the other method \citep{vargha2000}, averages 0.93 against IMOEA/D and 0.95 against IMOEA/D-AWN on Suite B and
-is 1.00 against every method on Suite A. With only 12 instances, the critical difference on Suite A is 3.91 ranks, so
-the per-instance tests carry the evidence there.
+is 1.00 against every method on Suite A.
 
 The comparison with IMOEA/D depends on the normalisation at one problem size only. We repeated it with four different
 pools of methods defining the normalisation and the reference front (Table~\Sref{tab:robustness}). Every verdict on
@@ -66,10 +65,7 @@ makespan--energy projection the fronts lie close together, with \ours{} using sl
 lower cost, which is a trade-off within the three-objective front and not a case of dominance. On cybershake-1000, the
 fronts of \ours{} and IMOEA/D overlap in their middle part, where most solutions of IMOEA/D are dominated by solutions of
 \ours{}, while IMOEA/D reaches further towards the cheapest schedules, which keep more tasks on the devices at the price
-of a longer makespan or more device energy. When cost is the main criterion on such large workflows, the cost end of
-the IMOEA/D front is worth considering, and since both methods need a similar computing time, their fronts can also be
-merged.
-
+of a longer makespan or more device energy.
 \begin{figure*}[pos=tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fronts.pdf}
@@ -152,9 +148,8 @@ times as long as the NSGA family (Table~\Sref{tab:timing}).
 \label{sec:learned}
 The central idea of IMOEA-DQN is to learn $(\alpha, \beta, \gamma)$ during the run. We tested whether learned control
 helps on top of the Tchebycheff Rank C with three DQN designs, each with and without a graph attention encoder of the
-DAG \citep{velickovic2018gat}. The first decides in every generation with a population-indicator reward, the second
-once per 50 generations with a hypervolume reward, and the third once per 25 generations among the 10 actions with
-$\alpha \ge 1/2$. None of them beats the fixed action (Table~\ref{tab:learners}). The best design reaches an IGD of
+DAG \citep{velickovic2018gat}, deciding every generation, every 50 or every 25 generations with different rewards. None
+of them beats the fixed action (Table~\ref{tab:learners}). The best design reaches an IGD of
 0.0196 against 0.0143 for the fixed action, close to a random choice among the same actions (0.0251), and the graph
 encoder does not help consistently (Table~\Sref{tab:gat}). With four runs on each of four instances, the rank-sum test
 can reach significance only when the two groups separate completely, but every learner has a higher mean IGD than the
