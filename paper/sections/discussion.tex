@@ -22,18 +22,16 @@ The interval model assumes that every quantity stays within its bounds and that 
 the Monte Carlo study tests the ranking of the fronts and the width of the intervals, not their validity. Correlated
 fluctuations, such as a congested link that slows several transfers at once, and values outside the bounds were not
 tested. The interval widths of the workloads and data sizes in Suite B are synthetic (5--30\%). The tasks of Suite A have exact workloads and data sizes, so their uncertainty comes from the
-resources alone. With $\gamma = 0$, \ours{} selects by midpoints alone, and the intervals affect its search only through
-the crossover probabilities.
+resources alone.
 
 \paragraph{Baselines and protocol}
 Every baseline was reimplemented from its paper and runs on the same encoding, operators and evaluator as \ours{}, with
 the settings its authors report and without retuning. Where a paper leaves a detail open, we chose the most literal
 reading. For IP-MOEA we could not obtain the original paper and followed later descriptions, which crowd solutions by
 the hypervolume contributions of the interval bounds. IMaOEACI was not included because its central indicator is
-defined only in an unpublished thesis. For IMOEA-DQN, whose paper does not give the replay threshold and the
-exploration schedule of the DQN, we set these two values ourselves. We found no public code or instance files of IMOEA-DQN,
-so our reimplementation could be checked only against its published description, and Suite A
-reproduces the sizes of its instances but not the instances themselves. The parameters of \ours{} ($T$, $p_{local}$,
+defined only in an unpublished thesis. For IMOEA-DQN we set the replay threshold and the exploration
+schedule ourselves, since its paper does not give them, and with no public code or instance files we could check our
+reimplementation only against its published description. The parameters of \ours{} ($T$, $p_{local}$,
 the number of weight vectors and the action) were chosen on separate training instances, whereas the other methods
 keep their published settings, so the tuning favours \ours{}. The ablation limits this concern, since even the untuned
 action $(1, 0, 0)$ and the other parameter values remain better than IMOEA/D, but tuning

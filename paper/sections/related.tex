@@ -12,10 +12,11 @@ studies with this work, and the research gap they leave closes the review.
 \label{sec:rw_offload}
 Early offloading studies treat the tasks of a device as independent. Each task is then placed without regard to the
 others, and the total time, energy or cost is simply the sum over the tasks. Multi-objective evolutionary algorithms
-are a common tool in this setting \citep{chai2023offloading}. Applications made of dependent tasks need a scheduling
+(MOEAs) are a common tool in this setting \citep{chai2023offloading}. Applications made of dependent tasks need a scheduling
 view instead, because the makespan follows the critical path of the task graph and the data passed between two tasks
-cost time and energy whenever the tasks run on different nodes. MOHEFT \citep{durillo2014moheft} extends the Heterogeneous Earliest Finish Time (HEFT) list
-scheduler \citep{topcuoglu2002heft} to the trade-off between makespan and cost of workflows in the cloud.
+cost time and energy whenever the tasks run on different nodes. The Heterogeneous Earliest Finish Time (HEFT) list
+scheduler \citep{topcuoglu2002heft} places tasks one by one in a priority order, and its multi-objective extension,
+multi-objective HEFT (MOHEFT) \citep{durillo2014moheft}, trades off makespan against cost for workflows in the cloud.
 \citet{pan2023multiworkflow} offload several workflows in mobile edge computing with a clustering evolutionary
 algorithm that minimises cost and energy under deadlines, and \citet{liu2026omsd} schedule DAG applications that
 arrive online at edge servers and devices with a dynamic priority list. These models treat bandwidth, CPU speed and
@@ -34,15 +35,18 @@ placement and ordering over devices, edge servers and the cloud.
 \subsection{Interval Multi-Objective Evolutionary Algorithms}
 \label{sec:rw_interval}
 Interval multi-objective problems are solved either by turning them into crisp problems, for example through interval
-midpoints and widths, or by comparing intervals directly. IP-MOEA \citep{limbourg2005ipmoea} extends Pareto dominance to
-interval vectors and crowds by the hypervolume contributions of the interval bounds. Methods based on decomposition
-compare solutions on scalarised subproblems. IMOEA/D \citep{gan2023imoead} decomposes an interval problem by reference
-vectors that it adapts during the run, IMOEA/D-AWN \citep{jin2023imoeadawn} adapts the weight vectors and neighbourhood
-sizes with an interval sparsity measure, and IMOEA/D-DAW \citep{zhang2026imoeaddaw} uses interval Tchebycheff and
-penalty-based scalarisations with dynamic neighbourhoods for robot path planning. IMEA-IED \citep{cui2024imeaied}
-compares intervals by an information-entropy dominance and selects within niches, and IMaOEACI \citep{cai2025imaoeaci}
-steers an interval many-objective search by an individual comprehensive indicator for vehicle selection in federated
-learning. The method closest to ours is IMOEA-DQN \citep{jin2026imoeadqn}, whose three-tier environmental selection
+midpoints and widths, or by comparing intervals directly. The imprecision-propagating multi-objective
+evolutionary algorithm (IP-MOEA) \citep{limbourg2005ipmoea} extends Pareto dominance to interval vectors and crowds by
+the hypervolume contributions of the interval bounds. Methods based on decomposition compare solutions on scalarised
+subproblems. The adaptive reference vector-based IMOEA in the framework of MOEA/D (IMOEA/D) \citep{gan2023imoead}
+adapts its reference vectors during the run. The decomposition-based IMOEA with adaptive adjustment of weight vectors
+and neighbourhoods (IMOEA/D-AWN) \citep{jin2023imoeadawn} adapts both with an interval sparsity measure, and the
+decomposition-based IMOEA with dynamic neighbourhood and adaptive weight adjustment (IMOEA/D-DAW)
+\citep{zhang2026imoeaddaw} uses interval Tchebycheff and penalty-based scalarisations for robot path planning. The
+adaptive interval many-objective evolutionary algorithm with information entropy dominance (IMEA-IED)
+\citep{cui2024imeaied} compares intervals by an information-entropy dominance and selects within niches, and the
+interval many-objective evolutionary algorithm with an individual comprehensive indicator (IMaOEACI)
+\citep{cai2025imaoeaci} steers the search by that indicator for vehicle selection in federated learning. The method closest to ours is IMOEA-DQN \citep{jin2026imoeadqn}, whose three-tier environmental selection
 uses the interval dominance degree, the interval crowding distance and an uncertainty dominance, with the shares chosen
 by a deep Q-network \citep{mnih2015dqn}. None of these methods uses a weight-vector rank as one tier of a dominance-,
 diversity- and uncertainty-aware selection.
@@ -61,7 +65,7 @@ Study & Problem & Tasks & Uncertainty & Objectives & Method \\
 \midrule
 \citet{liu2021nosf} & online workflow scheduling, cloud & DAG & stochastic execution time & rental cost (deadline) & heuristic \\
 \citet{pan2023multiworkflow} & multi-workflow offloading, edge & DAG & none & cost, energy (deadline) & clustering MOEA \\
-\citet{shi2023workflowmigration} & workflow migration, edge & DAG & interval bandwidth and computing power & several (many-objective) & interval many-objective EA \\
+\citet{shi2023workflowmigration} & workflow migration, edge & DAG & interval bandwidth and computing power & several (many-objective) & interval many-objective evolutionary algorithm \\
 \citet{liu2026omsd} & online multi-DAG offloading, edge & DAG & none & completion time & priority list scheduling \\
 \citet{wang2026rwsut} & workflow scheduling, cloud & DAG & stochastic execution time & reliability, cost (deadline) & heuristic \\
 \citet{gan2023imoead}, \citet{jin2023imoeadawn}, \citet{cui2024imeaied} & general interval problems & -- & interval & general & IMOEAs (decomposition, entropy dominance) \\
@@ -79,9 +83,9 @@ objectives \citep{ishibuchi2008review}. Interval dominance at the usual possibil
 dominance on interval midpoints, so interval methods inherit this loss of pressure. A selection tier that must fill a
 fixed number of places is hit by it already with three objectives, because the tier needs a strict order on more than
 $\alpha N$ solutions. Several crisp algorithms combine Pareto dominance with weight vectors or reference points.
-NSGA-III \citep{deb2014nsga3} niches the last front by reference directions, MOEA/DD \citep{li2015moeadd} uses
-dominance and decomposition together, and $\theta$-DEA \citep{yuan2016thetadea} defines a dominance relation on
-decomposition distances. MSOPS \citep{hughes2003msops} ranks a solution by its best position over the orderings
+NSGA-III \citep{deb2014nsga3} niches the last front by reference directions, the evolutionary algorithm based on
+dominance and decomposition (MOEA/DD) \citep{li2015moeadd} uses both together, and the $\theta$-dominance-based
+evolutionary algorithm ($\theta$-DEA) \citep{yuan2016thetadea} defines a dominance relation on decomposition distances. MSOPS \citep{hughes2003msops} ranks a solution by its best position over the orderings
 induced by a set of weighted min--max scores.
 
 \subsection{Learned Control of Evolutionary Algorithms}
