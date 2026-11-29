@@ -36,10 +36,10 @@ so our reimplementation could be checked only against its published description,
 reproduces the sizes of its instances but not the instances themselves. The parameters of \ours{} ($T$, $p_{local}$,
 the number of weight vectors and the action) were chosen on separate training instances, whereas the other methods
 keep their published settings, so the tuning favours \ours{}. The ablation limits this concern, since even the untuned
-action $(1, 0, 0)$ and the other parameter values remain better than IMOEA/D (Section~\ref{sec:ablation}), but tuning
+action $(1, 0, 0)$ and the other parameter values remain better than IMOEA/D, but tuning
 IMOEA/D on the same training set would make the comparison fairer.
 
 \paragraph{Learned control}
-The negative result of Section~\ref{sec:learned} covers three DQN designs trained for 24--48 episodes, and a different
+The negative result on learned control covers three DQN designs trained for 24--48 episodes, and a different
 state, reward or a much larger training budget might change it, although the reward audit points to the problem rather
 than the learner.

@@ -8,19 +8,19 @@
 \ours{} is a generational evolutionary algorithm. It starts from a random population of $N$ valid schedules and repeats
 three steps for $G_{\max}$ generations. In the variation step, every solution produces one child with a partner chosen
 among its neighbours in objective space, using operators that keep the task order valid. In the evaluation step, the
-interval objectives of the children are computed with the critical-path calculus of Section~\ref{sec:model}. In the
+interval objectives of the children are computed with the interval critical-path calculus of Eqs.~\eqref{eq:at}--\eqref{eq:ft}. In the
 selection step, parents and children are merged and the next population is chosen in three tiers, for convergence,
 diversity and uncertainty. The framework is that of IMOEA-DQN \citep{jin2026imoeadqn}, and \ours{} changes it in three
 places. The convergence tier ranks solutions by a decomposition rank instead of the interval dominance degree, parents
 mate with neighbours, and the shares of the three tiers are fixed instead of being chosen by a deep Q-network.
-Algorithm~\ref{alg:drimoea} summarises the method, Sections~\ref{sec:variation}--\ref{sec:weights} explain each part
-with a small numerical example, and Section~\ref{sec:complexity} gives its computational cost.
+Algorithm~\ref{alg:drimoea} summarises the method. Each of its parts is explained below with a small numerical
+example, followed by its computational cost.
 
 \input{algorithms/main}
 
 \subsection{Encoding and Variation}
 \label{sec:variation}
-A solution is encoded by two strings of length $K$ (Section~\ref{sec:system}). The allocation string $\mathbf{x}$
+A solution is encoded by two strings of length $K$. The allocation string $\mathbf{x}$
 names the node of each task, and the priority string $\mathbf{o}$ is a topological order of the tasks. The initial
 population draws each allocation gene uniformly from the nodes that the task's device can reach, and each priority
 string from Kahn's algorithm with random choices among the tasks that are ready.
@@ -79,15 +79,15 @@ best $\mathrm{round}(\alpha N)$ solutions by Rank C, then $\mathrm{round}(\beta 
 skipping duplicates.
 
 $R_{IN}$ separates solutions only while some of them dominate others. Since $\prec_{IN}$ is Pareto dominance on
-midpoints (Section~\ref{sec:intervals}), this is the familiar loss of Pareto pressure, and after a few hundred
+midpoints, this is the familiar loss of Pareto pressure, and after a few hundred
 generations most of the pool has $R_{IN} = 0$. Once more than $\alpha N$ solutions share the best value, the
 convergence places are filled by the tie-break. Jin et al.\ do not specify it, and we found no public implementation,
 so our implementation of IMOEA-DQN breaks ties at random. Fig.~\ref{fig:a3_stall} measures the effect. The tie-break
 decides 86--100\% of the convergence places after generation 100, and at the end of the run 117--121 of the 210 pool
 members share $R_{IN} = 0$ for 88 places. The convergence tier therefore draws at random from the first front, and the
 population drifts along it. A crowding-distance tie-break, as in NSGA-II, does not remove the problem. With $R_{IN}$,
-an ICD tie-break and neighbourhood mating, the mean inverted generational distance (IGD, lower is better,
-Section~\ref{sec:metrics}) on Suite A is still five times that of the same configuration
+an ICD tie-break and neighbourhood mating, the mean inverted generational distance (IGD, Eq.~\eqref{eq:igd},
+lower is better) on Suite A is still five times that of the same configuration
 with the Tchebycheff rank (Table~\ref{tab:ablation}, row ``without Tchebycheff'').
 
 \begin{figure}[pos=htbp]

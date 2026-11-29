@@ -4,7 +4,7 @@
 \section{Results and Discussion}
 \label{sec:results}
 
-This section compares all methods by quality indicators and by the makespan, energy and cost they reach, tests the
+We compare all methods by quality indicators and by the makespan, energy and cost they reach, tests the
 differences for significance, and then examines the fronts, the convergence, the contribution of each component, the
 effect of the settings and the problem size, realised values and running time, and learned control.
 
@@ -23,8 +23,8 @@ Tables~\Sref{tab:suitea_igd}--\Sref{tab:suiteb_hv_jin} of the supplementary mate
 
 IMOEA-DQN (fixed) differs from \ours{} only in Rank C, its tie-break and the mating. Its mean IGD on Suite B is six
 times higher (0.116 against 0.019), and the gap grows with the size of the DAG, from 0.052 at 100 tasks to 0.175 at
-1000 tasks, as the analysis in Section~\ref{sec:stall} predicts. The published IMOEA-DQN is last on both suites, and its
-learned controller makes it worse than the same algorithm with a fixed action (Section~\ref{sec:learned}). The
+1000 tasks, as the stall analysis predicts. The published IMOEA-DQN is last on both suites, and its
+learned controller makes it worse than the same algorithm with a fixed action. The
 intervals of \ours{} are slightly wider than those of IMOEA/D (Suite B imprecision 60.9 against 57.8), since \ours{}
 spends no places on the uncertainty tier ($\gamma = 0$).
 
@@ -122,7 +122,7 @@ wins, 6 losses and 4 ties for IMOEA/D. \ours{} still has the higher HV on 13 of 
 (imprecision 63.2 against 74.6), and its front dominates 64--79\% of the IMOEA/D front where the two overlap. The
 running time scales well. A run of \ours{} takes only 1.8
 times as long at 2000 tasks as at 100 tasks, because evaluation grows linearly with the size of the DAG and the
-population operations do not depend on it (Section~\ref{sec:complexity}).
+population operations do not depend on it.
 
 \input{tables/sensitivity}
 
@@ -131,8 +131,7 @@ population operations do not depend on it (Section~\ref{sec:complexity}).
 \label{sec:runtime}
 We re-evaluated every final front under 200 crisp scenarios drawn uniformly and independently from the input
 intervals (Table~\Sref{tab:montecarlo}). Every realised objective vector lies inside its predicted interval, but this
-holds by construction, since the evaluation is monotone in each input or, for the edge cost, overestimates the range
-(Section~\ref{sec:model}). The informative results are the ranking and the width. The order of the methods by realised
+holds by construction, since the evaluation is monotone in each input or, for the edge cost, overestimates the range. The informative results are the ranking and the width. The order of the methods by realised
 IGD agrees closely with their order by interval IGD (Kendall $\tau$ 0.91--1.00), and \ours{} has the lowest realised
 IGD on three of the four instances, with IMOEA/D effectively tied with it on montage-400. The intervals are
 conservative. On the Suite B workflows the central 95\% of the realised makespans and energies covers only 36--47\% of
