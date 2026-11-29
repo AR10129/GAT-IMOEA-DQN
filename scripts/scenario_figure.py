@@ -102,7 +102,7 @@ def arrow(ax, a, b, color=MUTED, lw=0.9):
 
 
 def main() -> int:
-    fig = plt.figure(figsize=(3.35, 3.25))
+    fig = plt.figure(figsize=(3.35, 3.0))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 9.7)

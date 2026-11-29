@@ -907,7 +907,7 @@ def t_params_c():
             R("Runs", "30 (\\ours{}, IMOEA/D, IMOEA-DQN (fixed)), 10 others"),
             R("Evaluations per run", f"{N * (G + 1):,}")]
     head = [r"Parameter & Value \\"]
-    cap = (r"Main parameters (Jin et al.'s small scenario). All environment values and the remaining settings are in "
+    cap = (r"Main parameters (system with 3 edge servers). All environment values and the remaining settings are in "
            r"Table~\Sref{tab:params} of the supplementary material.")
     return table(cap, "tab:params_main", r"l>{\raggedright\arraybackslash}p{0.52\columnwidth}", head, rows,
                  size=r"\footnotesize")
