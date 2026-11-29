@@ -698,6 +698,8 @@ def t_learners_c(S):
     cap = (r"Learned against fixed control of the selection weights on four Suite A instances (4 runs; IGD "
            r"$\times10^{-2}$; normalisation and reference front over the rows of this table except IMOEA-DQN, so the "
            r"values differ from Tables~\ref{tab:summary} and~\ref{tab:ablation}). All rows above \ours{} use the Tchebycheff backbone with $T = 20$, $p_{local} = 0.9$. "
+           r"PIBI: penalty-based interval boundary intersection reward; HV: hypervolume reward; GAT: graph attention "
+           r"network encoder of the DAG. "
            r"$+/-/\approx$: instances where the row is significantly better / worse / not different from the fixed action "
            r"$(5/6, 1/6, 0)$ (Wilcoxon rank-sum, $\alpha = 0.05$).")
     return table(cap, "tab:learners", "lccc", head, rows, size=r"\footnotesize")
