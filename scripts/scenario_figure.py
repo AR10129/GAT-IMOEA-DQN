@@ -139,12 +139,10 @@ def main() -> int:
     arrow(ax, v5, v6, color=TIER["dev"], lw=1.2)
 
     # interval annotations
-    ax.text(4.95, 2.75, r"uplink $\tilde R \in [9, 12]$ Mbit/s", ha="left", va="center", fontsize=7,
-            color=TIER["dev"])
-    ax.text(6.25, 4.05, r"$\tilde f_u$ shared by its tasks", ha="center", va="center", fontsize=7,
-            color=TIER["edge"])
-    ax.text(4.45, 7.5, r"$\tilde f_C$ per task", ha="center", va="center", fontsize=7, color=TIER["cloud"])
-    ax.text(6.55, 1.2, r"workloads $\tilde C_k$ and data $\tilde D_{pk}$" + "\nknown only within bounds",
+    ax.text(4.7, 2.75, "wireless bandwidth 9–12 MHz", ha="left", va="center", fontsize=7, color=TIER["dev"])
+    ax.text(6.95, 4.05, "CPU shared by its tasks", ha="center", va="center", fontsize=7, color=TIER["edge"])
+    ax.text(4.45, 7.5, "fast CPU, paid\nper second", ha="center", va="center", fontsize=7, color=TIER["cloud"])
+    ax.text(6.55, 1.2, "workloads and data sizes\nknown only within bounds",
             ha="center", va="center", fontsize=6.8, color=MUTED)
 
     FIGS.mkdir(parents=True, exist_ok=True)
