@@ -3,11 +3,9 @@
 \label{sec:conclusion}
 
 This paper formulated the offloading of DAG workflows in cloud--edge--end systems with interval-valued resources and
-workloads as an interval multi-objective problem over task placement and task order, minimising the makespan along the
-interval critical path, the device energy and the cost. On this problem, the convergence ranking of IMOEA-DQN stops
-selecting once most of the population is mutually non-dominated, and learning its selection weights does not improve
-on a fixed choice. \ours{} therefore ranks convergence by an interval version of the MSOPS rank, breaks its ties by
-crowding distance, mates neighbours in objective space and fixes the selection weights on training instances.
+workloads as an interval multi-objective problem over task placement and order, minimising makespan, device energy and
+cost. \ours{} ranks convergence by an interval version of the MSOPS rank, breaks its ties by crowding distance, mates
+neighbours in objective space and fixes the selection weights on training instances.
 
 On the 12 random-DAG instances of Suite A, \ours{} has the best IGD and hypervolume on every instance, with a mean IGD
 62\% lower than that of IMOEA/D, the strongest of the eight compared algorithms. On the 45 instances built from five
@@ -18,12 +16,12 @@ the instances with up to 500 tasks, and schedules that are cheaper by a median o
 100- and 400-task workflows. On the 1000-task workflows the trade-off reverses. \ours{} reaches a 27\% shorter best
 makespan and a 4\% lower best energy, and IMOEA/D a 17\% cheaper schedule. Against its predecessor IMOEA-DQN, \ours{}
 reaches a 4--14\% shorter best makespan, a 1--2\% lower best energy and a 43--94\% lower best cost. The gain needs both
-the new rank and neighbourhood mating, and the predicted intervals prove conservative under sampled realisations. At
+the new rank and neighbourhood mating. At
 2000 tasks the IGD values of \ours{} and IMOEA/D are level, although \ours{} keeps the higher
 hypervolume on 13 of 15 instances.
 
 Three directions for future work follow from these results. The first is to close the gap at the cost end of the front
-on large workflows, for example by combining the three-tier selection with the steady-state replacement per subproblem
-that our analysis identifies as the source of the advantage of IMOEA/D. The second is a more realistic model with shared
+on large workflows, for example by combining the three-tier selection with the steady-state replacement of IMOEA/D. The
+second is a more realistic model with shared
 link bandwidth, receive energy, time-varying edge capacity, correlated uncertainty and applications that arrive online.
 The third is a small uncertainty share in the selection weights for settings where predictable performance matters most.

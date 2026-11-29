@@ -31,11 +31,11 @@ cost of a placement are intervals.}
 
 Interval multi-objective evolutionary algorithms (IMOEAs) handle such problems by comparing solutions through interval
 dominance and by favouring solutions with narrow objective intervals
-\citep{gan2023imoead,jin2023imoeadawn,cui2024imeaied}. The most recent of them for offloading is IMOEA-DQN
-\citep{jin2026imoeadqn}, an interval multi-objective evolutionary algorithm driven by a deep Q-network (DQN). It
-selects each new population in three tiers. A share $\alpha$ of the places goes to the best solutions by convergence
+\citep{gan2023imoead,jin2023imoeadawn,cui2024imeaied}. The most recent of them for offloading is the
+interval multi-objective evolutionary algorithm driven by a deep Q-network (IMOEA-DQN) \citep{jin2026imoeadqn}.
+It selects each new population in three tiers. A share $\alpha$ of the places goes to the best solutions by convergence
 (an interval dominance degree), a share $\beta$ by diversity (an interval crowding distance) and a share $\gamma$ by
-uncertainty (the width of the objective intervals), and the DQN chooses $(\alpha, \beta, \gamma)$ in every generation.
+uncertainty (the width of the objective intervals), and the deep Q-network (DQN) chooses $(\alpha, \beta, \gamma)$ in every generation.
 IMOEA-DQN was formulated for independent tasks. This paper extends it to applications made of dependent tasks and finds
 that two of its parts do not carry over. The first is the convergence tier. At the possibility threshold of 0.5 that
 it uses, interval dominance is Pareto dominance on the interval midpoints, and once most of the population is mutually
@@ -56,7 +56,7 @@ Objective Pareto Sampling (MSOPS) \citep{hughes2003msops}. Under this rank only 
 subproblem receives the top value, and the other solutions are ordered by how close they come to the best of some
 subproblem. The tier therefore keeps a meaningful order after the population has converged, and the rank needs no
 parameter beyond the weight vectors that decomposition methods already use. Alternatives such as hypervolume contributions are
-expensive with many solutions, and the reference-point niching of the non-dominated sorting genetic algorithm NSGA-III acts only on the last front that is
+expensive with many solutions, and the reference-point niching of the non-dominated sorting genetic algorithm III (NSGA-III) acts only on the last front that is
 admitted. Parents mate with neighbours in objective space, as in the multi-objective evolutionary algorithm based on
 decomposition (MOEA/D) \citep{zhang2007moead}, so that the rank's focus on separate regions of the front is not undone
 by crossover between distant solutions.

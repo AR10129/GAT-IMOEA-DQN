@@ -87,7 +87,7 @@ convergence places are filled by the tie-break. Jin et al.\ do not specify it, a
 so our implementation of IMOEA-DQN breaks ties at random. Fig.~\ref{fig:a3_stall} measures the effect. The tie-break
 decides 86--100\% of the convergence places after generation 100, and at the end of the run 117--121 of the 210 pool
 members share $R_{IN} = 0$ for 88 places. The convergence tier therefore draws at random from the first front, and the
-population drifts along it. A crowding-distance tie-break, as in NSGA-II, does not remove the problem. With $R_{IN}$,
+population drifts along it. A crowding-distance tie-break, as in the non-dominated sorting genetic algorithm II (NSGA-II), does not remove the problem. With $R_{IN}$,
 an ICD tie-break and neighbourhood mating, the mean inverted generational distance (IGD, Eq.~\eqref{eq:igd},
 lower is better) on Suite A is still five times that of the same configuration
 with the Tchebycheff rank (Table~\ref{tab:ablation}, row ``without Tchebycheff'').
