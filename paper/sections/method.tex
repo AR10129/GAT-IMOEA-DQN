@@ -69,11 +69,13 @@ Child & 0 & 2 & 2 & 4 & 1 & 4 & 0 \\
 
 \subsection{Three-Tier Selection and Why It Stalls}
 \label{sec:stall}
-After variation, the $N$ parents and $N$ children form a pool of $2N$ solutions, and IMOEA-DQN ranks the pool in three
-ways. Rank C, the \emph{convergence} rank, is the interval dominance degree $R_{IN}(x) = \sum_{y \prec_{IN} x} S(y)$,
+After variation, the $N$ parents and $N$ children form a pool of $2N$ solutions, and the three-tier selection ranks
+the pool in three ways. Rank C, the \emph{convergence} rank, measures how close a solution is to the front. It is the
+part that \ours{} changes. IMOEA-DQN uses the interval dominance degree $R_{IN}(x) = \sum_{y \prec_{IN} x} S(y)$,
 where $S(y)$ is the number of solutions that $y$ dominates, so a lower value means that $x$ is dominated by fewer and
-weaker solutions. Rank D, the \emph{diversity} rank, is the interval crowding distance (ICD) over the
-$\mathrm{round}(\sqrt{2N})$ most similar solutions, and a larger distance is better. Rank U, the \emph{uncertainty}
+weaker solutions, and \ours{} uses the Tchebycheff rank $R_C$ defined in the next subsection. Rank D, the
+\emph{diversity} rank, is the interval crowding distance (ICD) over the
+$\mathrm{round}(\sqrt{2N})$ most similar solutions, and a larger distance is better. Rank U ($R_U$), the \emph{uncertainty}
 rank, is the Pareto dominance on $(U_1, U_2)$, which favours narrow objective intervals. The next population takes the
 best $\mathrm{round}(\alpha N)$ solutions by Rank C, then $\mathrm{round}(\beta N)$ by Rank D and the rest by Rank U,
 skipping duplicates.
