@@ -4,8 +4,8 @@
 \section{Problem Formulation}
 \label{sec:model}
 
-This section describes the system and application model and the decision variables, defines how uncertain quantities
-are represented and compared, and derives the three objectives with a worked example. Table~\ref{tab:notation}
+We first describe the system and application model and the decision variables, then define how uncertain
+quantities are represented and compared, and finally derive the three objectives with a worked example. Table~\ref{tab:notation}
 summarises the notation.
 
 \begin{table}
@@ -39,7 +39,7 @@ $R_{IN}$, $R_C$, ICD & interval dominance degree, Tchebycheff rank, interval cro
 \subsection{System and Application Model}
 \label{sec:system}
 The system (Fig.~\ref{fig:system_model}) consists of $D$ mobile devices, $n$ edge servers and a cloud. Quantities
-marked with a tilde are uncertain and are represented by intervals (Section~\ref{sec:intervals}). Device $d$ has CPU
+marked with a tilde are uncertain and are represented by intervals, as defined below. Device $d$ has CPU
 frequency $\tilde f_d$, energy per cycle $\tilde e_d$, transmit power $p_d$ and idle power $p^{idle}_d$, and reaches the
 edge servers within its range at the wireless rate $\tilde R_{d,u} = \tilde B \log_2(1 + p_d g / v_0)$, where $\tilde B$
 is the channel bandwidth, $g$ the channel gain and $v_0$ the noise power. Edge server $u$ shares its frequency
@@ -87,7 +87,7 @@ computes for $\tilde t_k = \tilde C_k / \tilde f_k$. The equal share $\tilde f_u
 \citet{jin2026imoeadqn}, in which all offloaded tasks run at the same time. With dependent tasks it is a conservative
 choice, since it charges the share even to tasks whose executions do not overlap, but it keeps the speed of a task
 independent of the schedule on its server. A variant in which the tasks of a server queue and each runs at full speed
-gives the same ranking of the methods (Section~\ref{sec:sensitivity}). Data on arc $(p, k)$ travel at the rate
+gives the same ranking of the methods in the sensitivity study. Data on arc $(p, k)$ travel at the rate
 \begin{equation}
 \tilde R(x_p, x_k) = \begin{cases}
 \infty & x_p = x_k,\\
@@ -132,7 +132,7 @@ user's application counts and a fast application cannot hide a slow one. With on
 total latency over all tasks that \citet{jin2026imoeadqn} minimise. The energy $\tilde F_2$ covers local computation, transmission to offloaded tasks and idle waiting. For a task
 sent to the cloud, the device transmits only up to its nearest edge server and idles while the data cross
 $\tilde W_C$. Only the energy of the devices is counted, since it is the battery that limits a mobile device, and the energy of all three tiers
-is studied as a sensitivity case in Section~\ref{sec:sensitivity}.
+is studied as a sensitivity case.
 
 \paragraph{Worked example} Consider one application with two tasks, $v_1 \to v_2$, without external input or output.
 Task $v_1$ runs on the device ($x_1 = 0$) and task $v_2$ on an edge server that hosts no other task ($x_2 = 1$,
