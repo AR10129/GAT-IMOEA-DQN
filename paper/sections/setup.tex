@@ -40,12 +40,11 @@ the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $
   generation, and \emph{IMOEA-DQN (fixed)}, the same algorithm run with the fixed action $(5/6, 1/6, 0)$ of \ours{},
   which isolates the effect of Rank C, its tie-break and the mating.
 \end{itemize}
-In addition, six list-scheduling heuristics show what simple rules achieve without search. Each produces a single
-schedule rather than a front, and all six order the tasks by decreasing upward rank, the length of the longest path of
-computation and transfer from the task to the end of the DAG, as in HEFT \citep{topcuoglu2002heft}. Three are fixed
-placements, which run every task on its own device, on the nearest edge server or in the cloud. The other three place
-the tasks one by one in this order, each on the reachable node that gives it the earliest finish time (classic HEFT),
-the lowest device energy or the lowest cost. Their results are reported in Table~\Sref{tab:heuristics} of the supplementary material.
+Six list-scheduling heuristics show what simple rules achieve without search (Table~\Sref{tab:heuristics}). Each
+builds one schedule, visiting the tasks by decreasing upward rank, the longest path of computation and transfer from
+the task to the end of the DAG, as in HEFT \citep{topcuoglu2002heft}. Three place every task on its device, the
+nearest edge server or the cloud, and three place each task on the node that gives it the earliest finish time
+(classic HEFT), the lowest device energy or the lowest cost.
 
 \subsection{Performance Metrics and Statistics}
 \label{sec:metrics}

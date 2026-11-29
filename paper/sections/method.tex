@@ -13,9 +13,10 @@ selection step, parents and children are merged and the next population is chose
 diversity and uncertainty. The framework is that of IMOEA-DQN \citep{jin2026imoeadqn}, and \ours{} changes it in three
 places. The convergence tier ranks solutions by a decomposition rank instead of the interval dominance degree, parents
 mate with neighbours, and the shares of the three tiers are fixed instead of being chosen by a deep Q-network.
-Sections~\ref{sec:variation}--\ref{sec:weights} explain each part with a small numerical example,
-Section~\ref{sec:complexity} gives its computational cost, and Algorithms~\Sref{alg:main}--\Sref{alg:eval} of the
-supplementary material give the full pseudocode.
+Algorithm~\ref{alg:drimoea} summarises the method, Sections~\ref{sec:variation}--\ref{sec:weights} explain each part
+with a small numerical example, and Section~\ref{sec:complexity} gives its computational cost.
+
+\input{algorithms/main}
 
 \subsection{Encoding and Variation}
 \label{sec:variation}
@@ -157,9 +158,8 @@ the following procedure, before any run on the test instances. Each of the 28 ac
 seeds and are never used for testing. On every instance the actions were ranked by their final IGD, and the ranks were
 averaged over the instances. Table~\ref{tab:actions} lists the best actions. The action $(5/6, 1/6, 0)$ has the best
 mean rank, 2.25 of 28, its IGD is on average 13\% above the best action of each instance, and it is the best action on
-9 of the 36 instances. With $N = 105$ it fills 88 places by Rank C and 17 by Rank D. Only actions with $\alpha \ge 2/3$
-were ever best, and moving weight to Rank D or Rank U raises the IGD steeply, up to 52 times the best value for
-$(0, 0, 1)$. A small uncertainty share, as in $(5/6, 0, 1/6)$, narrows the intervals by 10\% at an IGD ratio of 1.15
+9 of the 36 instances. With $N = 105$ it fills 88 places by Rank C and 17 by Rank D. Moving weight to Rank D or Rank U
+raises the IGD steeply. A small uncertainty share, as in $(5/6, 0, 1/6)$, narrows the intervals by 10\% at an IGD ratio of 1.15
 instead of 1.13 (Fig.~\Sref{fig:a3_tradeoff}), so a user who values predictable performance can choose it instead. The
 neighbourhood size $T = 10$ and the rule of always mating with a neighbour were tuned on the same training instances.
 
@@ -204,8 +204,5 @@ most of the population soon shares the first front. One generation of \ours{} co
 A generation therefore costs $O\big(N^2(M + F + \log N) + N(K + |E|)\big)$ time and $O(N^2 + NK)$ memory, and a run
 $G_{\max}$ times as much. The interval dominance degree of IMOEA-DQN costs $O(MN^2)$, so the Tchebycheff rank adds only
 the $O(N^2 \log N)$ of the per-vector sorts, and neighbourhood mating adds the same order. Neither changes the number of
-evaluations, $N(G_{\max} + 1)$, which is the same for every compared method. With $N = 105$ the population terms amount
-to about $1.2 \times 10^5$ elementary operations per generation, while the evaluation term $N(K + |E|)$ grows from
-about $3 \times 10^4$ for a 100-task workflow to $6 \times 10^5$ at 2000 tasks. Because the evaluation loop is compiled
-and has a small constant, the population terms dominate the running time, which therefore grows slowly with the size
-of the DAG (Section~\ref{sec:sensitivity}).
+evaluations, $N(G_{\max} + 1)$, which is the same for every compared method. Because the evaluation loop is compiled and has a
+small constant, the population terms dominate the running time, which therefore grows slowly with the size of the DAG.
