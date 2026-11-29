@@ -131,7 +131,7 @@ def plot(name, means):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     n = len(means)
-    fig, axes = plt.subplots(2, n, figsize=(3.6 * n, 5.3), squeeze=False)
+    fig, axes = plt.subplots(2, n, figsize=(3.6 * n, 4.7), squeeze=False)
     for j, (inst, per) in enumerate(means.items()):
         for pol in PAPER:
             gens = sorted(g for p, g in per if p == pol)

@@ -6,38 +6,28 @@
 
 \paragraph{Where \ours{} is weaker}
 On the 100-task workflows with the smallest data sizes, plain NSGA-II reaches a lower IGD on 4--5 instances, and at
-1000--2000 tasks IMOEA/D reaches cheaper solutions at the cost end of the front. In a
-pilot study, neither a doubled budget nor a running normalisation of the Tchebycheff rank nor extra weight vectors near
-the axes closed this gap. We attribute it to the steady-state replacement per subproblem in IMOEA/D.
+1000--2000 tasks IMOEA/D reaches cheaper solutions at the cost end of the front, a gap that neither a doubled budget,
+a running normalisation of the rank nor extra weight vectors near the axes closed in a pilot study.
 
 \paragraph{Model}
-Like most offloading studies, the model simplifies the network and the servers. Concurrent transfers do not share
-bandwidth, an edge server divides its capacity statically among its tasks (a variant in which tasks queue gives the same
-ranking), the cloud runs every task in parallel, receiving data costs the device no energy, and the problem is static
-and offline. The main setting counts only the energy of the devices, and IMOEA/D comes close when the energy of all
-three tiers is counted (Table~\ref{tab:sensitivity}). All results come from simulation.
+Concurrent transfers do not share bandwidth, an edge server divides its capacity statically among its tasks, the cloud
+runs every task in parallel, receiving data costs no energy, and the problem is static and offline. IMOEA/D comes close
+when the energy of all three tiers is counted (Table~\ref{tab:sensitivity}). All results come from simulation.
 
 \paragraph{Uncertainty}
 The interval model assumes that every quantity stays within its bounds and that the quantities vary independently, so
 the Monte Carlo study tests the ranking of the fronts and the width of the intervals, not their validity. Correlated
-fluctuations, such as a congested link that slows several transfers at once, and values outside the bounds were not
-tested. The interval widths of the workloads and data sizes in Suite B are synthetic (5--30\%). The tasks of Suite A have exact workloads and data sizes, so their uncertainty comes from the
-resources alone.
+fluctuations and values outside the bounds were not tested. The interval widths of the workloads and data sizes in Suite B are synthetic (5--30\%), and those of Suite A
+are zero.
 
 \paragraph{Baselines and protocol}
 Every baseline was reimplemented from its paper and runs on the same encoding, operators and evaluator as \ours{}, with
-the settings its authors report and without retuning. Where a paper leaves a detail open, we chose the most literal
-reading. For IP-MOEA we could not obtain the original paper and followed later descriptions, which crowd solutions by
+the settings its authors report and without retuning. For IP-MOEA we could not obtain the original paper and followed later descriptions, which crowd solutions by
 the hypervolume contributions of the interval bounds. IMaOEACI was not included because its central indicator is
 defined only in an unpublished thesis. For IMOEA-DQN we set the replay threshold and the exploration
 schedule ourselves, since its paper does not give them, and with no public code or instance files we could check our
-reimplementation only against its published description. The parameters of \ours{} ($T$, $p_{local}$,
-the number of weight vectors and the action) were chosen on separate training instances, whereas the other methods
-keep their published settings, so the tuning favours \ours{}. The ablation limits this concern, since even the untuned
-action $(1, 0, 0)$ and the other parameter values remain better than IMOEA/D, but tuning
-IMOEA/D on the same training set would make the comparison fairer.
+reimplementation only against its published description. Only \ours{} was tuned on the training instances, which favours it, although even its
+untuned settings remain better than IMOEA/D, and tuning IMOEA/D the same way would make the comparison fairer.
 
 \paragraph{Learned control}
-The negative result on learned control covers three DQN designs trained for 24--48 episodes, and a different
-state, reward or a much larger training budget might change it, although the reward audit points to the problem rather
-than the learner.
+The three DQN designs were trained for only 24--48 episodes, and a much larger budget might change the result.

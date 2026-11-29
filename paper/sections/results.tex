@@ -130,13 +130,12 @@ population operations do not depend on it.
 \label{sec:montecarlo}
 \label{sec:runtime}
 We re-evaluated every final front under 200 crisp scenarios drawn uniformly and independently from the input
-intervals (Table~\Sref{tab:montecarlo}). Every realised objective vector lies inside its predicted interval, but this
-holds by construction, since the evaluation is monotone in each input or, for the edge cost, overestimates the range. The informative results are the ranking and the width. The order of the methods by realised
+intervals (Table~\Sref{tab:montecarlo}). Every realised objective vector lies inside its predicted interval, which holds
+by construction, so the informative results are the ranking and the width. The order of the methods by realised
 IGD agrees closely with their order by interval IGD (Kendall $\tau$ 0.91--1.00), and \ours{} has the lowest realised
 IGD on three of the four instances, with IMOEA/D effectively tied with it on montage-400. The intervals are
 conservative. On the Suite B workflows the central 95\% of the realised makespans and energies covers only 36--47\% of
-the interval width. An objective sums many independent uncertain terms, so its realised values concentrate around the
-midpoint, while the interval spans the case in which all terms take extreme values together.
+the interval width, because a sum of many independent terms concentrates around its midpoint.
 
 All methods are implemented in Python~3.12 with NumPy and a Numba-compiled evaluator and were timed one run at a
 time, single-threaded, on a laptop with an AMD Ryzen~7 4800H processor and 8\,GB of memory. \ours{} needs 29--62\,s
@@ -150,16 +149,13 @@ helps on top of the Tchebycheff Rank C with three DQN designs, each with and wit
 DAG \citep{velickovic2018gat}, deciding every generation, every 50 or every 25 generations with different rewards. None
 of them beats the fixed action (Table~\ref{tab:learners}). The best design reaches an IGD of
 0.0196 against 0.0143 for the fixed action, close to a random choice among the same actions (0.0251), and the graph
-encoder does not help consistently (Table~\Sref{tab:gat}). With four runs on each of four instances, the rank-sum test
-can reach significance only when the two groups separate completely, but every learner has a higher mean IGD than the
-fixed action on all four instances, by at least 19\%. Since the learners were trained for only 24--48 episodes, this
-shows that learned control brought no gain at this budget rather than that it cannot help.
+encoder does not help consistently (Table~\Sref{tab:gat}). With four runs per instance the rank-sum test has little
+power, but every learner has a higher mean IGD than the fixed action on all four instances, by at least 19\%.
 
 \input{tables/learners}
 
 A reward audit explains the result (Fig.~\Sref{fig:reward_audit}). When each of the 28 actions is held fixed for a
 whole run, the summed reward ranks the actions roughly like the final IGD (Spearman 0.90--0.92). After generation 100,
 however, the reward of a single step is mostly noise, and the spread between the mean rewards of the actions is only
-0.02--0.08 of its standard deviation. On the two audit instances, the best action for each instance improves the IGD of
-the fixed action $(5/6, 1/6, 0)$ by only about 10\%, so an adaptive schedule has little to gain and too little signal
-per step to find it. For this reason \ours{} keeps the weights fixed.
+0.02--0.08 of its standard deviation. The best action for each audit instance improves on the fixed action by only about 10\%, so an
+adaptive schedule has little to gain and too little signal to find it.
