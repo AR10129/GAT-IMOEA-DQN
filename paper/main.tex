@@ -56,7 +56,7 @@ Applications such as video analytics on phones and cameras consist of dependent 
 device, on a nearby edge server or in the cloud. The placement decides how long the application takes, how much
 battery it uses and how much the user pays, yet bandwidth and server load are known only within bounds when the plan
 is made. We model this as an interval multi-objective problem that places and orders the tasks of directed acyclic
-graph (DAG) workflows over device, edge and cloud to minimise three interval objectives: the total makespan, the device
+graph (DAG) workflows over device, edge and cloud to minimise three interval objectives, namely the total makespan, the device
 energy and the monetary cost. The latest interval evolutionary algorithm for offloading selects solutions in three
 tiers, for convergence, diversity and uncertainty. On DAG workflows its convergence tier stops separating solutions
 once most of them are mutually non-dominated, and learning the tier shares with a deep Q-network does not help. We

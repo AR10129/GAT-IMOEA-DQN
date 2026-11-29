@@ -15,7 +15,7 @@ Early offloading studies treat the tasks of a device as independent. Each task i
 others, and the total time, energy or cost is simply the sum over the tasks. Multi-objective evolutionary algorithms
 are a common tool in this setting \citep{chai2023offloading}. Applications made of dependent tasks need a scheduling
 view instead, because the makespan follows the critical path of the task graph and the data passed between two tasks
-cost time and energy whenever the tasks run on different nodes. MOHEFT \citep{durillo2014moheft} extends the HEFT list
+cost time and energy whenever the tasks run on different nodes. MOHEFT \citep{durillo2014moheft} extends the Heterogeneous Earliest Finish Time (HEFT) list
 scheduler \citep{topcuoglu2002heft} to the trade-off between makespan and cost of workflows in the cloud.
 \citet{pan2023multiworkflow} offload several workflows in mobile edge computing with a clustering evolutionary
 algorithm that minimises cost and energy under deadlines, and \citet{liu2026omsd} schedule DAG applications that
@@ -83,8 +83,7 @@ $\alpha N$ solutions. Several crisp algorithms combine Pareto dominance with wei
 NSGA-III \citep{deb2014nsga3} niches the last front by reference directions, MOEA/DD \citep{li2015moeadd} uses
 dominance and decomposition together, and $\theta$-DEA \citep{yuan2016thetadea} defines a dominance relation on
 decomposition distances. MSOPS \citep{hughes2003msops} ranks a solution by its best position over the orderings
-induced by a set of weighted min--max scores, and Global WASF-GA \citep{saborido2017gwasfga} classifies a population
-into fronts by achievement scalarising functions over weight vectors.
+induced by a set of weighted min--max scores.
 
 \subsection{Learned Control of Evolutionary Algorithms}
 \label{sec:rw_learned}
