@@ -5,13 +5,10 @@
 \label{sec:validity}
 
 \paragraph{Where \ours{} is weaker}
-Two results do not favour \ours{}. On the 100-task workflows with the smallest data sizes, plain NSGA-II reaches a lower
-IGD on 4--5 instances, probably because the search space is small enough for non-dominated sorting to converge. At
-1000--2000 tasks, IMOEA/D reaches cheaper solutions at the cost end of the front. \ours{} keeps the higher HV there and
-dominates most of the IMOEA/D front where the two overlap, but the IGD values are level and depend on which methods
-define the reference front. In a pilot study, neither a doubled budget nor a running normalisation of the Tchebycheff
-rank nor extra weight vectors near the axes closed this gap. We attribute it to the steady-state replacement per
-subproblem in IMOEA/D, and combining this replacement with the three-tier selection is a natural next step.
+On the 100-task workflows with the smallest data sizes, plain NSGA-II reaches a lower IGD on 4--5 instances, and at
+1000--2000 tasks IMOEA/D reaches cheaper solutions at the cost end of the front. In a
+pilot study, neither a doubled budget nor a running normalisation of the Tchebycheff rank nor extra weight vectors near
+the axes closed this gap. We attribute it to the steady-state replacement per subproblem in IMOEA/D.
 
 \paragraph{Model}
 Like most offloading studies, the model simplifies the network and the servers. Concurrent transfers do not share
@@ -21,13 +18,10 @@ and offline. The main setting counts only the energy of the devices, and IMOEA/D
 three tiers is counted (Table~\ref{tab:sensitivity}). All results come from simulation.
 
 \paragraph{Uncertainty}
-The interval model assumes that every quantity stays within its bounds and that the quantities vary independently.
-Under these assumptions the predicted intervals contain every realised value by construction, so the Monte Carlo study
-tests the ranking of the fronts and the width of the intervals, not their validity. Correlated fluctuations, such as a
-congested link that slows several transfers at once, and values outside the bounds are the cases in which the
-intervals could fail, and they were not tested. The edge cost interval is wider than necessary because of the
-dependency problem (Section~\ref{sec:model}). The interval widths of the workloads and data sizes in Suite B are
-synthetic (5--30\%). The tasks of Suite A have exact workloads and data sizes, so their uncertainty comes from the
+The interval model assumes that every quantity stays within its bounds and that the quantities vary independently, so
+the Monte Carlo study tests the ranking of the fronts and the width of the intervals, not their validity. Correlated
+fluctuations, such as a congested link that slows several transfers at once, and values outside the bounds were not
+tested. The interval widths of the workloads and data sizes in Suite B are synthetic (5--30\%). The tasks of Suite A have exact workloads and data sizes, so their uncertainty comes from the
 resources alone. With $\gamma = 0$, \ours{} selects by midpoints alone, and the intervals affect its search only through
 the crossover probabilities.
 
@@ -40,15 +34,12 @@ defined only in an unpublished thesis. For IMOEA-DQN, whose paper does not give 
 exploration schedule of the DQN, we set these two values ourselves. We found no public code or instance files of IMOEA-DQN,
 so our reimplementation could be checked only against its published description, and Suite A
 reproduces the sizes of its instances but not the instances themselves. The parameters of \ours{} ($T$, $p_{local}$,
-the number of weight vectors and the action) were chosen on separate training instances, and IMOEA-DQN (fixed) uses the
-same action, whereas the other methods keep their published settings. This tuning favours \ours{}. The ablation limits
-the concern, since even the untuned action $(1, 0, 0)$ and the other neighbourhood sizes and weight-vector counts remain
-better than IMOEA/D (Section~\ref{sec:ablation}), but tuning the neighbourhood size and the number of weight vectors of
-IMOEA/D on the same training set would make the comparison fairer. The main methods were run 30 times and the others 10
-times.
+the number of weight vectors and the action) were chosen on separate training instances, whereas the other methods
+keep their published settings, so the tuning favours \ours{}. The ablation limits this concern, since even the untuned
+action $(1, 0, 0)$ and the other parameter values remain better than IMOEA/D (Section~\ref{sec:ablation}), but tuning
+IMOEA/D on the same training set would make the comparison fairer.
 
 \paragraph{Learned control}
 The negative result of Section~\ref{sec:learned} covers three DQN designs trained for 24--48 episodes, and a different
-state representation, reward or a much larger training budget might change it. The reward audit nevertheless suggests
-that the obstacle lies in the problem and not in the learner. Once the population has converged, the reward of a single
-step carries almost no information about which action is better, and the best fixed action leaves little to gain.
+state, reward or a much larger training budget might change it, although the reward audit points to the problem rather
+than the learner.

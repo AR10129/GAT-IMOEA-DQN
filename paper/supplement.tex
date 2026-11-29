@@ -36,6 +36,14 @@ cloud--edge--end environments via decomposition-ranked three-tier environmental 
 \input{tables/suiteb_imprecision}
 \input{tables/friedman}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/cd_diagram.pdf}
+\caption{Critical-difference diagrams of the mean Friedman ranks on the 45 Suite B instances (Nemenyi test,
+$\alpha = 0.05$). Methods joined by a bar are not significantly different.}
+\label{fig:cd}
+\end{figure}
+
 \section{Ablation, sensitivity and further checks}
 \input{tables/ablation_full}
 \input{tables/sensitivity_full}
@@ -48,6 +56,14 @@ cloud--edge--end environments via decomposition-ranked three-tier environmental 
 \section{Learned control}
 \input{tables/learners_full}
 \input{tables/gat}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/d1_reward_audit.pdf}
+\caption{Reward audit, each of the 28 actions held fixed for 1000 generations. (a) Signal-to-noise ratio of the
+per-generation reward. (b, c) Rank of the summed reward against rank by final IGD.}
+\label{fig:reward_audit}
+\end{figure}
 
 \begin{figure}[!htbp]
 \centering

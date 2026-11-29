@@ -3,13 +3,12 @@
 \label{sec:intro}
 
 Consider a traffic camera or a smartphone that runs a video analytics application (Fig.~\ref{fig:scenario}). Each
-batch of frames passes through a chain of dependent tasks: the frames are decoded, objects are detected and tracked,
+batch of frames passes through a chain of dependent tasks. The frames are decoded, objects are detected and tracked,
 and the tracks are aggregated into an alert or a report. The detector needs far more computation than the device can
 deliver within its time and battery budget, while a nearby edge server or a cloud data centre can run it much faster.
 Offloading a task, however, means sending its input over a wireless link, which takes time and transmit energy, and
 paying for the server time it uses. Where each task should run is therefore a decision with three conflicting goals:
 finish the application quickly, use little of the device's battery and pay little for edge and cloud computation.
-Health monitoring, augmented reality and multi-stage inference services raise the same question.
 
 Two features of such deployments make this decision hard. First, an application rarely consists of a single task. It is
 a directed acyclic graph (DAG) of tasks that exchange data, and its completion time is set by the longest chain of
@@ -57,7 +56,7 @@ Objective Pareto Sampling (MSOPS) \citep{hughes2003msops}. Under this rank only 
 subproblem receives the top value, and the other solutions are ordered by how close they come to the best of some
 subproblem. The tier therefore keeps a meaningful order after the population has converged, and the rank needs no
 parameter beyond the weight vectors that decomposition methods already use. Alternatives such as hypervolume contributions are
-expensive with many solutions, and the reference-point niching of NSGA-III acts only on the last front that is
+expensive with many solutions, and the reference-point niching of the non-dominated sorting genetic algorithm NSGA-III acts only on the last front that is
 admitted. Parents mate with neighbours in objective space, as in the multi-objective evolutionary algorithm based on
 decomposition (MOEA/D) \citep{zhang2007moead}, so that the rank's focus on separate regions of the front is not undone
 by crossover between distant solutions.
@@ -66,24 +65,21 @@ The contributions of this paper are as follows.
 \begin{enumerate}
 \item An interval critical-path model of DAG offloading to the device, edge servers and the cloud, with task placement
   and task order as decision variables and data transfer along every dependency. It minimises three interval
-  objectives: the total makespan, which adds up the time each application needs from submission to the return of its
-  last result; the device energy spent on local computation, transmission and idle waiting; and the monetary cost of
+  objectives. The total makespan adds up the time each application needs from submission to the return of its last
+  result, the device energy covers local computation, transmission and idle waiting, and the monetary cost is paid for
   edge and cloud computation. For applications with a single task it reduces exactly to the model of
   \citet{jin2026imoeadqn}.
 \item A two-string encoding of placement and task order with precedence-preserving crossover and mutation, which keeps
   every offspring a valid schedule without repair.
 \item An analysis of why the interval dominance degree stalls as a convergence tier, and a remedy that ranks
   convergence by the interval MSOPS rank, breaks its ties by crowding distance and restricts mating to neighbours in
-  objective space. The MSOPS rank and the MOEA/D mating restriction are existing components. What is new is their use
-  inside a selection that also covers diversity and uncertainty, together with the analysis of the stall and an
-  ablation showing that neither component alone gives the improvement.
+  objective space. Both components exist, but their use inside a selection that also covers diversity and uncertainty,
+  and the ablation showing that neither alone gives the improvement, are new.
 \item An analysis of learned control of the selection weights with three learner designs, each with and without a
   graph attention network that encodes the DAG, and a reward audit that explains why none of them beats a fixed action.
-\item An evaluation on 57 instances (the instance sizes of Jin et al.\ and five scientific workflow families with up to
-  1000 tasks), plus 15 instances with 2000 tasks for scalability, against four interval evolutionary algorithms, the
-  non-dominated sorting genetic algorithms NSGA-II and NSGA-III, IMOEA-DQN and list-scheduling heuristics. It includes a
-  robustness check of the normalisation, a Monte Carlo study of how conservative the interval objectives are, and an
-  account of where the method is weaker.
+\item An evaluation on random DAGs and five scientific workflow families with up to 2000 tasks against eight
+  evolutionary algorithms and six heuristics, with robustness, Monte Carlo and scalability studies and an account of
+  where the method is weaker.
 \end{enumerate}
 
 The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related work,

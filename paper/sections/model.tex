@@ -65,7 +65,7 @@ the quantity can take. Its midpoint is $m(\tilde a) = (a^L + a^U)/2$ and its wid
 operation of the model (sum, maximum, and a positive quantity divided by a positive interval) is monotone in each
 bound, so it is applied to the lower and to the upper inputs. For example, a task with workload $\tilde C$ cycles on a
 processor with frequency $\tilde f$ cycles per second computes for $\tilde C / \tilde f = [C^L / f^U, C^U / f^L]$
-seconds: the shortest time pairs the smallest workload with the fastest processor, and the longest time the largest
+seconds. The shortest time pairs the smallest workload with the fastest processor, and the longest time the largest
 workload with the slowest processor. Intervals are compared by the possibility degree \citep{jin2026imoeadqn}
 \begin{equation}
 P(\tilde a \le \tilde b) = \min\Big\{1, \max\Big\{0, \frac{b^U - a^L}{w(\tilde a) + w(\tilde b)}\Big\}\Big\}.
@@ -114,7 +114,7 @@ critical path}.
 All three objectives are minimised. They are computed from the timing of Eqs.~\eqref{eq:at}--\eqref{eq:ft} as follows.
 The \emph{total makespan} $\tilde F_1$ takes, for each application, the latest time at which one of its tasks finishes
 and returns its output to the device, and adds these completion times over the applications. The \emph{device energy}
-$\tilde F_2$ adds three parts: the energy of the tasks computed on a device (workload times energy per cycle), the
+$\tilde F_2$ adds three parts, namely the energy of the tasks computed on a device (workload times energy per cycle), the
 energy a device spends to transmit data to offloaded tasks (transmit power times transfer time), and the energy it
 spends idling while an offloaded task runs (idle power times computation time). The \emph{monetary cost} $\tilde F_3$
 charges edge computation by the cycles it uses, at price $\eta_E$ per GHz and second, and cloud computation by its
@@ -131,7 +131,7 @@ device. $\tilde F_1$ adds up the completion times of the applications rather tha
 user's application counts and a fast application cannot hide a slow one. With one task per application it is the
 total latency over all tasks that \citet{jin2026imoeadqn} minimise. The energy $\tilde F_2$ covers local computation, transmission to offloaded tasks and idle waiting. For a task
 sent to the cloud, the device transmits only up to its nearest edge server and idles while the data cross
-$\tilde W_C$. As in \citet{jin2026imoeadqn}, only the energy of the devices is counted, and the energy of all three tiers
+$\tilde W_C$. Only the energy of the devices is counted, since it is the battery that limits a mobile device, and the energy of all three tiers
 is studied as a sensitivity case in Section~\ref{sec:sensitivity}.
 
 \paragraph{Worked example} Consider one application with two tasks, $v_1 \to v_2$, without external input or output.

@@ -3,12 +3,10 @@
 \label{sec:conclusion}
 
 This paper formulated the offloading of DAG workflows in cloud--edge--end systems with interval-valued resources and
-workloads as an interval multi-objective problem over task placement and task order. The objectives are the makespan
-along the interval critical path, the device energy and the cost. Extending the three-tier selection of IMOEA-DQN to this
-problem showed that its convergence ranking, the interval dominance degree, which at its threshold amounts to Pareto
-dominance on midpoints, stops selecting once most of the population is mutually non-dominated, and that learning the
-selection weights does not improve on a fixed choice. \ours{} replaces
-the convergence ranking with an interval version of the best-position Tchebycheff rank of MSOPS, breaks its ties by
+workloads as an interval multi-objective problem over task placement and task order, minimising the makespan along the
+interval critical path, the device energy and the cost. On this problem, the convergence ranking of IMOEA-DQN stops
+selecting once most of the population is mutually non-dominated, and learning its selection weights does not improve
+on a fixed choice. \ours{} therefore ranks convergence by an interval version of the MSOPS rank, breaks its ties by
 crowding distance, mates neighbours in objective space and fixes the selection weights on training instances.
 
 On the 12 random-DAG instances of Suite A, \ours{} has the best IGD and hypervolume on every instance, with a mean IGD
@@ -17,12 +15,11 @@ families of scientific workflows with 100 to 1000 tasks, its mean IGD is 28\% lo
 significantly better on 43 instances in IGD and on 42 in hypervolume, at about the same running time. In terms of the
 three objectives, the fronts of \ours{} reach a best makespan and a best device energy within 4\% of those of IMOEA/D on
 the instances with up to 500 tasks, and schedules that are cheaper by a median of 52\% on Suite A and 16--81\% on the
-100- and 400-task workflows. On the 1000-task workflows the trade-off reverses: \ours{} reaches a 27\% shorter best
+100- and 400-task workflows. On the 1000-task workflows the trade-off reverses. \ours{} reaches a 27\% shorter best
 makespan and a 4\% lower best energy, and IMOEA/D a 17\% cheaper schedule. Against its predecessor IMOEA-DQN, \ours{}
-reaches a 4--14\% shorter best makespan, a 1--2\% lower best energy and a 43--94\% lower best cost. The ablation
-attributes the gain to the combination of the new rank and neighbourhood mating. Under sampled realisations the
-methods keep their order, and the predicted intervals turn out conservative, with most realised values in the middle
-half of each interval. At 2000 tasks the IGD values of \ours{} and IMOEA/D are level, although \ours{} keeps the higher
+reaches a 4--14\% shorter best makespan, a 1--2\% lower best energy and a 43--94\% lower best cost. The gain needs both
+the new rank and neighbourhood mating, and the predicted intervals prove conservative under sampled realisations. At
+2000 tasks the IGD values of \ours{} and IMOEA/D are level, although \ours{} keeps the higher
 hypervolume on 13 of 15 instances.
 
 Three directions for future work follow from these results. The first is to close the gap at the cost end of the front
