@@ -23,11 +23,8 @@ are zero.
 \paragraph{Baselines and protocol}
 Every baseline was reimplemented from its paper and runs on the same encoding, operators and evaluator as \ours{}, with
 the settings its authors report and without retuning. For IP-MOEA we could not obtain the original paper and followed later descriptions, which crowd solutions by
-the hypervolume contributions of the interval bounds. IMaOEACI was not included because its central indicator is
-defined only in an unpublished thesis. For IMOEA-DQN we set the replay threshold and the exploration
+the hypervolume contributions of the interval bounds. IMaOEACI was omitted because its indicator is defined only in an
+unpublished thesis. For IMOEA-DQN we set the replay threshold and the exploration
 schedule ourselves, since its paper does not give them, and with no public code or instance files we could check our
 reimplementation only against its published description. Only \ours{} was tuned on the training instances, which favours it, although even its
-untuned settings remain better than IMOEA/D, and tuning IMOEA/D the same way would make the comparison fairer.
-
-\paragraph{Learned control}
-The three DQN designs were trained for only 24--48 episodes, and a much larger budget might change the result.
+untuned settings remain better than IMOEA/D, and tuning IMOEA/D the same way would make the comparison fairer. The three DQN designs were trained for only 24--48 episodes, and a much larger budget might change the result.

@@ -35,7 +35,7 @@ the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $
 \item the imprecision-propagating multi-objective evolutionary algorithm (\emph{IP-MOEA}) \citep{limbourg2005ipmoea},
   with interval Pareto dominance and hypervolume-contribution crowding;
 \item \emph{NSGA-II} \citep{deb2002nsga2} on interval midpoints (mid) or with interval dominance (int), and
-  \emph{NSGA-III} \citep{deb2014nsga3} on midpoints;
+  the non-dominated sorting genetic algorithm III (\emph{NSGA-III}) \citep{deb2014nsga3} on midpoints;
 \item \emph{IMOEA-DQN} \citep{jin2026imoeadqn} as published, with an online DQN choosing $(\alpha, \beta, \gamma)$ in every
   generation, and \emph{IMOEA-DQN (fixed)}, the same algorithm run with the fixed action $(5/6, 1/6, 0)$ of \ours{},
   which isolates the effect of Rank C, its tie-break and the mating.
