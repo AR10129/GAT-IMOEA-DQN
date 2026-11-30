@@ -81,7 +81,7 @@ best $\mathrm{round}(\alpha N)$ solutions by Rank C, then $\mathrm{round}(\beta 
 skipping duplicates.
 
 $R_{IN}$ separates solutions only while some of them dominate others. Since $\prec_{IN}$ is Pareto dominance on
-midpoints, this is the familiar loss of Pareto pressure, and after a few hundred
+midpoints, this is the familiar loss of Pareto pressure \citep{ishibuchi2008review}, and after a few hundred
 generations most of the pool has $R_{IN} = 0$. Once more than $\alpha N$ solutions share the best value, the
 convergence places are filled by the tie-break. Jin et al.\ do not specify it, and we found no public implementation,
 so our implementation of IMOEA-DQN breaks ties at random. Fig.~\ref{fig:a3_stall} measures the effect. The tie-break
@@ -121,7 +121,9 @@ so the best solution of every subproblem has $R_C = 0$, the second best of every
 This is the rank of MSOPS \citep{hughes2003msops} applied to interval midpoints. \ours{} uses it as the convergence
 tier of the three-tier selection and breaks its ties by descending ICD. The tie-break then decides only 11--23\% of the
 convergence places (Fig.~\ref{fig:a3_stall}). Unlike MOEA/D, \ours{} keeps a generational population together with the
-diversity and uncertainty tiers.
+diversity and uncertainty tiers, and unlike crisp hybrids of dominance and decomposition, such as the evolutionary
+algorithm based on dominance and decomposition (MOEA/DD) \citep{li2015moeadd} and the $\theta$-dominance-based
+evolutionary algorithm ($\theta$-DEA) \citep{yuan2016thetadea}, it compares interval objectives.
 
 Table~\ref{tab:rank_example} compares the two ranks on five solutions with crisp normalised objectives and four weight
 vectors. Only $E$ is dominated (by $B$), so $R_{IN}$ gives $A$, $B$, $C$ and $D$ the same value 0, and with two
