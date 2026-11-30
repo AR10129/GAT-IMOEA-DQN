@@ -145,7 +145,7 @@ times as long as the NSGA family (Table~\Sref{tab:timing}).
 \subsection{Learned Control of the Selection Weights}
 \label{sec:learned}
 The central idea of IMOEA-DQN is to learn $(\alpha, \beta, \gamma)$ during the run. We tested whether learned control
-helps on top of the Tchebycheff Rank C with three DQN designs, each with and without a graph attention encoder of the
+helps on top of the Tchebycheff Rank C with three DQN designs \citep{mnih2015dqn}, each with and without a graph attention encoder of the
 DAG \citep{velickovic2018gat}, deciding every generation, every 50 or every 25 generations with different rewards. None
 of them beats the fixed action (Table~\ref{tab:learners}). The best design reaches an IGD of
 0.0196 against 0.0143 for the fixed action, close to a random choice among the same actions (0.0251), and the graph

@@ -26,7 +26,8 @@ population draws each allocation gene uniformly from the nodes that the task's d
 string from Kahn's algorithm with random choices among the tasks that are ready.
 
 Every member creates one child with a partner drawn from its $T$ nearest neighbours, measured by the distance between
-normalised interval midpoints, which is the mating restriction of MOEA/D \citep{zhang2007moead}. A pair is recombined
+normalised interval midpoints, which is the mating restriction of the multi-objective evolutionary algorithm based on decomposition (MOEA/D)
+\citep{zhang2007moead}. A pair is recombined
 with probability $p_c$, which is 0.7 for the better half of the population by uncertainty front and 0.9 for the rest.
 The allocation strings are recombined gene by gene, and each gene of the child comes from either parent with equal
 probability, which is the dual-adaptive elite crossover (DAEC) of Jin et al. The priority strings are recombined by precedence-preserving order-based crossover (POX)
@@ -118,7 +119,7 @@ R_C(x) = \min_{\mathbf{w} \in W} \pi_{\mathbf{w}}(x),
 \label{eq:rankc}
 \end{equation}
 so the best solution of every subproblem has $R_C = 0$, the second best of every subproblem $R_C \le 1$, and so on.
-This is the rank of MSOPS \citep{hughes2003msops} applied to interval midpoints. \ours{} uses it as the convergence
+This is the rank of Multiple Single Objective Pareto Sampling (MSOPS) \citep{hughes2003msops} applied to interval midpoints. \ours{} uses it as the convergence
 tier of the three-tier selection and breaks its ties by descending ICD. The tie-break then decides only 11--23\% of the
 convergence places (Fig.~\ref{fig:a3_stall}). Unlike MOEA/D, \ours{} keeps a generational population together with the
 diversity and uncertainty tiers, and unlike crisp hybrids of dominance and decomposition, such as the evolutionary

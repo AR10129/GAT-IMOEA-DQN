@@ -41,7 +41,7 @@ placement and ordering over devices, edge servers and the cloud.
 \label{sec:rw_interval}
 Interval multi-objective problems are solved either by turning them into crisp problems, for example through interval
 midpoints and widths, or by comparing intervals directly. Methods based on decomposition compare solutions on scalarised
-subproblems. The adaptive reference vector-based IMOEA in the framework of MOEA/D (IMOEA/D) \citep{gan2023imoead}
+subproblems. The adaptive reference vector-based interval MOEA based on decomposition (IMOEA/D) \citep{gan2023imoead}
 adapts its reference vectors during the run. The decomposition-based IMOEA with adaptive adjustment of weight vectors
 and neighbourhoods (IMOEA/D-AWN) \citep{jin2023imoeadawn} adapts both with an interval sparsity measure, and the
 decomposition-based IMOEA with dynamic neighbourhood and adaptive weight adjustment (IMOEA/D-DAW)
@@ -76,7 +76,7 @@ Study & Problem & Tasks & Uncertainty & Objectives & Method \\
 \citet{gan2023imoead}, \citet{jin2023imoeadawn}, \citet{cui2024imeaied} & general interval problems & -- & interval & general & IMOEAs (decomposition, entropy dominance) \\
 \citet{cai2025imaoeaci}, \citet{zhang2026imoeaddaw} & vehicle selection, robot path planning & -- & interval & application-specific & IMOEAs (indicator, decomposition) \\
 \citet{jin2026imoeadqn} & task offloading, cloud--edge--end & indep. & interval & latency, energy, cost & three-tier IMOEA with DQN \\
-This work & DAG offloading, cloud--edge--end & DAG & interval & makespan, energy, cost & three-tier IMOEA with MSOPS rank \\
+This work & DAG offloading, cloud--edge--end & DAG & interval & makespan, energy, cost & three-tier IMOEA with decomposition rank \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -35,7 +35,7 @@ dominance and by favouring solutions with narrow objective intervals
 interval multi-objective evolutionary algorithm driven by a deep Q-network (IMOEA-DQN) \citep{jin2026imoeadqn}.
 It selects each new population in three tiers. A share $\alpha$ of the places goes to the best solutions by convergence
 (an interval dominance degree), a share $\beta$ by diversity (an interval crowding distance) and a share $\gamma$ by
-uncertainty (the width of the objective intervals), and the deep Q-network (DQN) \citep{mnih2015dqn} chooses $(\alpha, \beta, \gamma)$ in every generation.
+uncertainty (the width of the objective intervals), and a deep Q-network (DQN) chooses $(\alpha, \beta, \gamma)$ in every generation.
 IMOEA-DQN was formulated for independent tasks. This paper extends it to applications made of dependent tasks and finds
 that two of its parts do not carry over. The first is the convergence tier. At the possibility threshold of 0.5 that
 it uses, interval dominance is Pareto dominance on the interval midpoints, and once most of the population is mutually
@@ -47,19 +47,17 @@ reward it learns from in each generation carries almost no signal.
 We therefore propose the Decomposition-Ranked Interval Multi-Objective Evolutionary Algorithm (\ours{}) for offloading
 DAG workflows in uncertain cloud--edge--end environments. The design choices follow from the problem. An evolutionary
 algorithm suits it because the decision combines a discrete placement with a task order, scheduling a DAG is NP-hard
-even with exact data \citep{topcuoglu2002heft}, and a population yields a whole set of trade-offs between time, energy
-and cost in one run, from which a user can pick. An interval model suits it because it needs only the bounds of each
-uncertain quantity, whereas stochastic models need probability distributions that are rarely known for a wireless link
-or a shared server. \ours{} keeps the three-tier selection of IMOEA-DQN, so that the diversity and uncertainty tiers
-remain available, and replaces its convergence ranking by the best-position Tchebycheff rank of Multiple Single
-Objective Pareto Sampling (MSOPS) \citep{hughes2003msops}. Under this rank only the best solution of each weighted
-subproblem receives the top value, and the other solutions are ordered by how close they come to the best of some
-subproblem. The tier therefore keeps a meaningful order after the population has converged, and the rank needs no
-parameter beyond the weight vectors that decomposition methods already use. Alternatives such as hypervolume contributions are
-expensive with many solutions, and the reference-point niching of the non-dominated sorting genetic algorithm III (NSGA-III) acts only on the last front that is
-admitted. Parents mate with neighbours in objective space, as in the multi-objective evolutionary algorithm based on
-decomposition (MOEA/D) \citep{zhang2007moead}, so that the rank's focus on separate regions of the front is not undone
-by crossover between distant solutions.
+even with exact data, and a population yields a whole set of trade-offs between time, energy and cost in one run, from
+which a user can pick. An interval model suits it because it needs only the bounds of each uncertain quantity, whereas
+stochastic models need probability distributions that are rarely known for a wireless link or a shared server.
+\ours{} keeps the three-tier selection of IMOEA-DQN, so that the diversity and uncertainty tiers remain available, and
+replaces its convergence ranking by a decomposition rank. The rank sorts the population on a set of weighted Tchebycheff
+subproblems and gives each solution its best position over them, so only the best solution of each subproblem
+receives the top value. The tier therefore keeps a meaningful order after the population has converged, and the rank
+needs no parameter beyond the weight vectors themselves. Alternatives such as hypervolume contributions are expensive
+with many solutions, and reference-point niching acts only on the last front that is admitted. Parents mate with
+neighbours in objective space, so that the rank's focus on separate regions of the front is not undone by crossover
+between distant solutions.
 
 The contributions of this paper are as follows.
 \begin{enumerate}
@@ -72,9 +70,9 @@ The contributions of this paper are as follows.
 \item A two-string encoding of placement and task order with precedence-preserving crossover and mutation, which keeps
   every offspring a valid schedule without repair.
 \item An analysis of why the interval dominance degree stalls as a convergence tier, and a remedy that ranks
-  convergence by the interval MSOPS rank, breaks its ties by crowding distance and restricts mating to neighbours in
-  objective space. Both components exist, but their use inside a selection that also covers diversity and uncertainty,
-  and the ablation showing that neither alone gives the improvement, are new.
+  convergence by an interval decomposition rank, breaks its ties by crowding distance and restricts mating to
+  neighbours in objective space. Both components exist, but their use inside a selection that also covers diversity
+  and uncertainty, and the ablation showing that neither alone gives the improvement, are new.
 \item An analysis of learned control of the selection weights with three learner designs, each with and without a
   graph attention network that encodes the DAG, and a reward audit that explains why none of them beats a fixed action.
 \item An evaluation on random DAGs and five scientific workflow families with up to 2000 tasks against eight
