@@ -19,3 +19,7 @@ checkpoints/
 *.pt
 *.log
 paper/build/
+
+# The manuscript lives in its own private repository, checked out here.
+/paper/
+/paper_overleaf.zip

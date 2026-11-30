@@ -1,0 +1,65 @@
+% Introduction figure, drawn at the full text width of the two-column page. Built by scripts/scenario_figure.py.
+% Intervals are those of datasets/scenarios/jin.yaml (origin device, its nearest edge server, cloud, links).
+% Icons: Font Awesome 5 Free (CC BY 4.0), LaTeX package fontawesome5.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{25303B}
+\definecolor{muted}{HTML}{66717D}
+\definecolor{dev}{HTML}{14795A}
+\definecolor{edg}{HTML}{B4531C}
+\definecolor{cld}{HTML}{1F5FA8}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,text=ink,
+  task/.style={draw=#1!65,fill=white,line width=.6pt,rounded corners=2pt,minimum width=1.95cm,minimum height=.74cm,
+    inner sep=2pt},
+  flow/.style={draw=ink!75,line width=.75pt,-{Stealth[length=4.2pt,width=3.6pt]},rounded corners=3pt},
+  cross/.style={flow,line width=1pt,draw=ink}]
+% #1 colour, #2 left, #3 right, #4 icon(s), #5 tier name, #6 equipment
+\newcommand{\panel}[6]{%
+  \fill[#1!5,rounded corners=4pt] (#2,0) rectangle (#3,4.75);
+  \draw[#1!35,line width=.5pt,rounded corners=4pt] (#2,0) rectangle (#3,4.75);
+  \node[anchor=west,text=#1,font=\Large,inner sep=0pt] (ic) at ($(#2,4.22)+(.25,0)$) {#4};
+  \node[anchor=west,align=left,inner sep=0pt] at ($(ic.east)+(.2,0)$)
+    {\textbf{\textcolor{#1}{#5}}\\[-1pt]{\scriptsize\textcolor{muted}{#6}}};
+  \draw[#1!25,line width=.4pt] ($(#2,3.72)+(.2,0)$) -- ($(#3,3.72)-(.2,0)$);
+  \draw[#1!25,line width=.4pt] ($(#2,.98)+(.2,0)$) -- ($(#3,.98)-(.2,0)$);}
+% #1 colour, #2 centre x, #3 label, #4 lower, #5 upper, #6 unit
+\newcommand{\range}[6]{%
+  \node[text=muted,font=\scriptsize,inner sep=0pt] at (#2,.73) {#3};
+  \draw[#1,line width=2.2pt] ($(#2,.33)-(.5,0)$) -- ($(#2,.33)+(.5,0)$);
+  \draw[#1,line width=.9pt] ($(#2,.33)+(-.5,-.1)$) -- ++(0,.2) ($(#2,.33)+(.5,-.1)$) -- ++(0,.2);
+  \node[anchor=east,font=\scriptsize,inner sep=0pt] at ($(#2,.33)-(.6,0)$) {#4};
+  \node[anchor=west,font=\scriptsize,inner sep=0pt] at ($(#2,.33)+(.6,0)$) {#5\,#6};}
+\newcommand{\task}[6]{\node[task=#1] (#2) at (#3,#4) {\textcolor{#1}{#5}\hspace{4pt}#6};}
+
+\panel{dev}{0}{4.1}{\faVideo\hspace{4pt}\faMobile*}{Device}{camera or phone}
+\panel{edg}{6}{11.2}{\faBroadcastTower\hspace{4pt}\faServer}{Edge}{base station and server}
+\panel{cld}{13.1}{17.4}{\faCloud}{Cloud}{data centre}
+
+\task{dev}{v1}{2.05}{3.12}{\faFilm}{Decode}
+\task{dev}{v6}{2.05}{1.5}{\faBell}{Alert}
+\task{edg}{v2}{7.25}{3.12}{\faSearch}{Detect}
+\task{edg}{v3}{9.75}{2.14}{\faRoute}{Track}
+\task{cld}{v4}{14.3}{3.12}{\faUserCheck}{Identify}
+\task{cld}{v5}{16.1}{2.14}{\faLayerGroup}{Aggregate}
+
+\draw[cross] (v1) -- (v2);
+\draw[flow] (v2.south) |- (v3.west);
+\draw[cross] (v2) -- (v4);
+\draw[cross] (v3) -- (v5);
+\draw[flow] (v4.east) -| (v5.north);
+\draw[cross] (v5.south) |- (v6.east);
+
+\node[align=center,font=\scriptsize,inner sep=1pt] at (5.05,3.68) {\textcolor{muted}{\faWifi\ wireless}\\$[9,\,12]$\,MHz};
+\node[align=center,font=\scriptsize,inner sep=1pt] at (12.15,3.68)
+  {\textcolor{muted}{\faNetworkWired\ wired}\\$[408,\,624]$\,Mbit/s};
+
+\range{dev}{2.05}{processor speed}{0.63}{0.82}{GHz}
+\range{edg}{8.6}{processor speed, shared by its tasks}{102}{120}{GHz}
+\range{cld}{15.25}{processor speed per task}{18}{22}{GHz}
+\end{tikzpicture}
+\end{document}
