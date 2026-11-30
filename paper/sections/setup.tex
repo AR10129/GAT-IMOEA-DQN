@@ -32,7 +32,8 @@ the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $
   settings used by \citet{cui2024imeaied} ($T = 10$, adaptation from $G_{\max}/2$ every $G_{\max}/6$);
 \item \emph{IMOEA/D-AWN} \citep{jin2023imoeadawn}, which adapts weight vectors and neighbourhood sizes by interval sparsity;
 \item \emph{IMEA-IED} \citep{cui2024imeaied}, with information-entropy interval dominance and niche selection;
-\item \emph{IP-MOEA} \citep{limbourg2005ipmoea}, with interval Pareto dominance and hypervolume-contribution crowding;
+\item the imprecision-propagating multi-objective evolutionary algorithm (\emph{IP-MOEA}) \citep{limbourg2005ipmoea},
+  with interval Pareto dominance and hypervolume-contribution crowding;
 \item \emph{NSGA-II} \citep{deb2002nsga2} on interval midpoints (mid) or with interval dominance (int), and
   \emph{NSGA-III} \citep{deb2014nsga3} on midpoints;
 \item \emph{IMOEA-DQN} \citep{jin2026imoeadqn} as published, with an online DQN choosing $(\alpha, \beta, \gamma)$ in every
@@ -41,7 +42,7 @@ the same population ($N = 105$) and budget of $N(G_{\max}+1)$ evaluations with $
 \end{itemize}
 Six list-scheduling heuristics show what simple rules achieve without search (Table~\Sref{tab:heuristics}). Each
 builds one schedule, visiting the tasks by decreasing upward rank, the longest path of computation and transfer from
-the task to the end of the DAG, as in HEFT \citep{topcuoglu2002heft}. Three place every task on its device, the
+the task to the end of the DAG, as in the Heterogeneous Earliest Finish Time (HEFT) scheduler \citep{topcuoglu2002heft}. Three place every task on its device, the
 nearest edge server or the cloud, and three place each task on the node that gives it the earliest finish time
 (classic HEFT), the lowest device energy or the lowest cost.
 
