@@ -22,4 +22,4 @@ paper/build/
 
 # The manuscript lives in its own private repository, checked out here.
 /paper/
-/paper_overleaf.zip
+/paper_overleaf*.zip
