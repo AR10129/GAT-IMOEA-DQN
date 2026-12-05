@@ -30,6 +30,7 @@ Policies (same eval seed = same initial population for every policy):
                   every G_max / 6)
   nsga2_mid / nsga2_int / nsga3_mid  NSGA-II on midpoints / with interval dominance, NSGA-III on
                   midpoints (B3); see gat_imoea_dqn/baselines.py
+  nsga2_mid_nb / nsga2_int_nb / nsga3_mid_nb  the same with DR-IMOEA's neighbourhood mating, T = 10 (M2)
   imoead_awn / imea_ied  IMOEA/D-AWN (Jin et al. 2023), IMEA-IED (Cui et al. 2024), re-implemented
                   from the papers (B1); see gat_imoea_dqn/baselines_b1.py
   fresh           new DQN learning online from scratch (the PDF's single-run setting)
@@ -95,6 +96,9 @@ POLICIES = {
     "nsga2_mid":      {"kind": "baseline", "name": "nsga2_mid"},
     "nsga2_int":      {"kind": "baseline", "name": "nsga2_int"},
     "nsga3_mid":      {"kind": "baseline", "name": "nsga3_mid"},
+    "nsga2_mid_nb":   {"kind": "baseline", "name": "nsga2_mid_nb"},   # M2: with DR-IMOEA's neighbourhood mating
+    "nsga2_int_nb":   {"kind": "baseline", "name": "nsga2_int_nb"},
+    "nsga3_mid_nb":   {"kind": "baseline", "name": "nsga3_mid_nb"},
     "imoead_awn":     {"kind": "baseline", "name": "imoead_awn"},
     "imea_ied":       {"kind": "baseline", "name": "imea_ied"},
     "fresh":          {"kind": "fresh"},
