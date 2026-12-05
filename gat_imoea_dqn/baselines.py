@@ -51,6 +51,11 @@ NSGA-III (Deb & Jain, 2014) on interval midpoints (nsga3_mid): random mating, cr
   weights e_j, 1e-6 elsewhere; falls back to the worst value per objective when the plane is
   degenerate), association by perpendicular distance, and niche-count selection (an empty
   niche takes its closest member, otherwise a random one).
+
+M2 control (nsga2_mid_nb, nsga2_int_nb, nsga3_mid_nb): the same algorithms, but the second parent
+  is drawn uniformly from the first parent's T = 10 nearest neighbours by normalised midpoint
+  distance, DR-IMOEA's mating rule (T = 10, p_local = 1). The first parent is chosen as before
+  (tournament for NSGA-II, uniform for NSGA-III); selection and survival are unchanged.
 """
 from __future__ import annotations
 
@@ -70,7 +75,8 @@ from .intervals import (interval_dominance_matrix, nondominated_fronts, normaliz
 from .operators import daec, mutate_allocation, mutate_order, pox
 from .selection import interval_crowding, simplex_weights
 
-BASELINES = ("ip_moea", "ip_moea_hv", "imoead", "imoead_orig", "nsga2_mid", "nsga2_int", "nsga3_mid", "imoead_awn", "imea_ied", "imoead_noadapt")
+BASELINES = ("ip_moea", "ip_moea_hv", "imoead", "imoead_orig", "nsga2_mid", "nsga2_int", "nsga3_mid", "imoead_awn", "imea_ied",
+             "imoead_noadapt", "nsga2_mid_nb", "nsga2_int_nb", "nsga3_mid_nb")
 
 
 @dataclass(frozen=True)
@@ -85,6 +91,8 @@ class BaselineConfig:
     max_replace: int = 2              # IMOEA/D n_r
     adapt_every: float = 0.1          # IMOEA/D: fraction of the run between vector adaptations
     adapt_start: float = 0.0          # IMOEA/D: fraction of the run before the first adaptation
+    mate_neighbours: int = 0          # NSGA-II/III (M2): > 0 draws the second parent from the first
+                                      # parent's T nearest neighbours (DR-IMOEA's rule); 0 = original mating
 
 
 # --------------------------------------------------------------- shared ---
@@ -102,6 +110,16 @@ def _child(x1, o1, x2, o2, allowed, dag, rng, crossover: bool):
     if not is_topological(o, dag):
         o = repair_order(o, dag)
     return x, o
+
+
+def _neighbour_table(F_lo, F_hi, T: int) -> np.ndarray:
+    """T nearest individuals of each one by normalised midpoint distance, as DR-IMOEA's
+    partner="neighbours" (operators.make_offspring)."""
+    g_lo, g_hi = normalize_intervals(F_lo, F_hi)
+    mid = (g_lo + g_hi) / 2
+    dist = np.linalg.norm(mid[:, None] - mid[None], axis=2)
+    np.fill_diagonal(dist, np.inf)
+    return np.argsort(dist, axis=1, kind="stable")[:, :max(1, min(T, len(F_lo) - 1))]
 
 
 def _final(pop: Population, F_lo, F_hi, t0: float) -> RunResult:
@@ -200,10 +218,12 @@ def run_ip_moea(wf, sc, cfg: BaselineConfig, dominance=imprecise_dominance_matri
                 return int(a if rank[a] < rank[b] else b)
             return int(a if crowd[a] >= crowd[b] else b)
 
+        near = _neighbour_table(F_lo, F_hi, cfg.mate_neighbours) if cfg.mate_neighbours > 0 else None
         Xc = np.empty_like(pop.X)
         Oc = np.empty_like(pop.O)
         for i in range(N):
-            p, q = tournament(), tournament()
+            p = tournament()
+            q = int(near[p][rng.integers(near.shape[1])]) if near is not None else tournament()
             Xc[i], Oc[i] = _child(pop.X[p], pop.O[p], pop.X[q], pop.O[q], allowed, dag, rng,
                                   rng.random() < cfg.p_crossover)
         G_lo, G_hi = ev.evaluate_population(Xc, Oc)
@@ -364,10 +384,15 @@ def run_nsga3(wf, sc, cfg: BaselineConfig) -> RunResult:
     F_lo, F_hi = ev.evaluate_population(pop.X, pop.O)
     trace.record(0, F_lo, F_hi)
     for gen in range(cfg.generations):
+        near = _neighbour_table(F_lo, F_hi, cfg.mate_neighbours) if cfg.mate_neighbours > 0 else None
         Xc = np.empty_like(pop.X)
         Oc = np.empty_like(pop.O)
         for i in range(N):
-            p, q = rng.choice(N, size=2, replace=False)
+            if near is not None:
+                p = int(rng.integers(N))
+                q = int(near[p][rng.integers(near.shape[1])])
+            else:
+                p, q = rng.choice(N, size=2, replace=False)
             Xc[i], Oc[i] = _child(pop.X[p], pop.O[p], pop.X[q], pop.O[q], allowed, dag, rng, True)
         G_lo, G_hi = ev.evaluate_population(Xc, Oc)
         merged = Population.concat(pop, Population(Xc, Oc))
@@ -381,6 +406,9 @@ def run_nsga3(wf, sc, cfg: BaselineConfig) -> RunResult:
 
 def run_baseline(name: str, wf, sc, cfg: Optional[BaselineConfig] = None) -> RunResult:
     cfg = cfg or BaselineConfig()
+    if name.endswith("_nb"):                     # M2: NSGA-II/III with DR-IMOEA's neighbourhood mating (T = 10)
+        from dataclasses import replace
+        return run_baseline(name[:-3], wf, sc, replace(cfg, mate_neighbours=10))
     if name in DOMINANCE:
         return run_ip_moea(wf, sc, cfg, DOMINANCE[name])
     if name == "ip_moea_hv":
