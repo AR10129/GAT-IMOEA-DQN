@@ -1,6 +1,6 @@
 """Interval critical-path evaluator: makespan F1, energy F2 and cost F3.
 
-Implements sections 2.2-2.3 of GAT-IMOEA-DQN_Workflow.pdf for one individual
+Implements sections 2.2-2.3 of the design document ("the PDF") for one individual
 (allocation string X, priority string O) on a WorkflowDAG + Scenario.
 
     ev = IntervalEvaluator(load_workflow(...), load_scenario(...))

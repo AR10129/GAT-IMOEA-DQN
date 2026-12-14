@@ -1,7 +1,7 @@
 # GAT-IMOEA-DQN datasets
 
 Interval-valued DAG workflows for the GAT-IMOEA-DQN framework
-(`GAT-IMOEA-DQN_Workflow.pdf`), plus the three-tier environment they run on.
+(from the original design document, "the PDF" below), plus the three-tier environment they run on.
 
 ```
 datasets/
